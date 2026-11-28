@@ -94,6 +94,11 @@ class FanOutDetector(BaseBugDetector):
         before, after, ratio, step_id = item["prev_rows"], item["rows"], item["ratio"], item["step_id"]
         proof = self._prove_with_db(step, details, conn)
 
+        # Right key proven unique: this JOIN cannot multiply rows. Any row
+        # growth comes from unmatched rows (e.g. FULL/RIGHT JOIN), not fan-out.
+        if proof.get("stats") and not proof.get("confirmed"):
+            return None
+
         duplicate_key_details = []
 
         if proof.get("confirmed"):

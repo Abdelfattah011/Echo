@@ -10,7 +10,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-def generate_benchmark_data(db_path: str = "echo_benchmark.duckdb") -> None:
+def generate_benchmark_data(db_path: str = "echo_benchmark.duckdb",seed: float = 0.42,) -> None:
     """Create benchmark tables, including deterministic detector fixtures."""
     conn = None
     try:
@@ -39,9 +39,10 @@ def generate_benchmark_data(db_path: str = "echo_benchmark.duckdb") -> None:
             CROSS JOIN (SELECT * FROM range(1, 4) AS t(addr_id)) a
         """)
 
-        # Fixed seed so the random 'orders' table is identical on every run.
-        conn.execute("SELECT setseed(0.42)")
-        
+        if not -1 <= seed <= 1:
+            raise ValueError("seed must be between -1 and 1")
+        conn.execute(f"SELECT setseed({float(seed)})")
+
         conn.execute("""
             CREATE OR REPLACE TABLE orders AS
             SELECT

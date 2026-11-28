@@ -12,8 +12,8 @@
         "right_step_coverage": 100.0,
         "false_positives": 0,
         "false_positive_rate": 0.0,
-        "average_execution_time_ms": 21.95,
-        "average_wall_clock_time_ms": 279.76,
+        "average_execution_time_ms": 42.46,
+        "average_wall_clock_time_ms": 569.12,
         "detector_errors": 0,
         "per_type": {
             "JOIN Fan-out": {
@@ -57,7 +57,7 @@
                 "right_step_coverage": 100.0
             }
         },
-        "cases_sha256": "98ecce0ea0e407fbd3ffd3822140dbf429a48676d6fc93db8c12a4d809804608"
+        "cases_sha256": "257020dc47521d472be31068369331ade39039143946ecc78b0bce1dff8fc6e3"
     },
     "results": [
         {
@@ -75,15 +75,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 83.31,
-            "wall_clock_ms": 1089.4,
+            "execution_time_ms": 153.55,
+            "wall_clock_ms": 1582.39,
             "detector_times_ms": {
-                "FanOutDetector": 7.79,
-                "GeneralAnomalyDetector": 0.06,
-                "InflatedTotalsDetector": 0.03,
-                "KeyTypeMismatchDetector": 1.49,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 0.99
+                "FanOutDetector": 17.68,
+                "GeneralAnomalyDetector": 0.12,
+                "InflatedTotalsDetector": 0.07,
+                "KeyTypeMismatchDetector": 5.07,
+                "LostRowsDetector": 0.03,
+                "NullJoinKeysDetector": 3.4
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -109,15 +109,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 41.18,
-            "wall_clock_ms": 776.71,
+            "execution_time_ms": 40.01,
+            "wall_clock_ms": 1166.63,
             "detector_times_ms": {
-                "FanOutDetector": 8.05,
-                "GeneralAnomalyDetector": 0.24,
-                "InflatedTotalsDetector": 0.06,
-                "KeyTypeMismatchDetector": 2.74,
+                "FanOutDetector": 8.82,
+                "GeneralAnomalyDetector": 0.09,
+                "InflatedTotalsDetector": 0.04,
+                "KeyTypeMismatchDetector": 3.28,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.05
+                "NullJoinKeysDetector": 2.35
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -143,15 +143,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 32.52,
-            "wall_clock_ms": 832.5,
+            "execution_time_ms": 89.2,
+            "wall_clock_ms": 1381.45,
             "detector_times_ms": {
-                "FanOutDetector": 5.52,
-                "GeneralAnomalyDetector": 0.09,
-                "InflatedTotalsDetector": 0.03,
-                "KeyTypeMismatchDetector": 2.36,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 2.26
+                "FanOutDetector": 17.51,
+                "GeneralAnomalyDetector": 0.13,
+                "InflatedTotalsDetector": 0.06,
+                "KeyTypeMismatchDetector": 5.45,
+                "LostRowsDetector": 0.03,
+                "NullJoinKeysDetector": 4.92
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -177,15 +177,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 27.08,
-            "wall_clock_ms": 587.15,
+            "execution_time_ms": 25.83,
+            "wall_clock_ms": 785.6,
             "detector_times_ms": {
-                "FanOutDetector": 4.22,
-                "GeneralAnomalyDetector": 0.11,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.61,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.0
+                "FanOutDetector": 4.51,
+                "GeneralAnomalyDetector": 0.09,
+                "InflatedTotalsDetector": 0.05,
+                "KeyTypeMismatchDetector": 2.78,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 2.18
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -211,15 +211,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 13.42,
-            "wall_clock_ms": 243.53,
+            "execution_time_ms": 20.85,
+            "wall_clock_ms": 444.67,
             "detector_times_ms": {
-                "FanOutDetector": 3.9,
-                "GeneralAnomalyDetector": 0.05,
+                "FanOutDetector": 4.77,
+                "GeneralAnomalyDetector": 0.06,
                 "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.27,
+                "KeyTypeMismatchDetector": 1.75,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 0.96
+                "NullJoinKeysDetector": 1.59
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -245,15 +245,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 14.11,
-            "wall_clock_ms": 257.47,
+            "execution_time_ms": 32.0,
+            "wall_clock_ms": 614.26,
             "detector_times_ms": {
-                "FanOutDetector": 2.83,
-                "GeneralAnomalyDetector": 0.05,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.37,
+                "FanOutDetector": 7.51,
+                "GeneralAnomalyDetector": 0.08,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 1.98,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 0.85
+                "NullJoinKeysDetector": 1.7
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -279,15 +279,15 @@
             "suspicious_steps": [
                 "step_3"
             ],
-            "execution_time_ms": 24.88,
-            "wall_clock_ms": 670.89,
+            "execution_time_ms": 44.08,
+            "wall_clock_ms": 969.46,
             "detector_times_ms": {
-                "FanOutDetector": 4.83,
-                "GeneralAnomalyDetector": 0.06,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 2.4,
+                "FanOutDetector": 5.61,
+                "GeneralAnomalyDetector": 0.07,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 3.65,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 2.2
+                "NullJoinKeysDetector": 3.71
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -313,15 +313,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 29.62,
-            "wall_clock_ms": 625.52,
+            "execution_time_ms": 35.39,
+            "wall_clock_ms": 1100.21,
             "detector_times_ms": {
-                "FanOutDetector": 5.64,
-                "GeneralAnomalyDetector": 0.05,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 2.99,
+                "FanOutDetector": 8.44,
+                "GeneralAnomalyDetector": 0.11,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 2.81,
                 "LostRowsDetector": 0.02,
-                "NullJoinKeysDetector": 2.27
+                "NullJoinKeysDetector": 2.4
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -347,15 +347,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 57.14,
-            "wall_clock_ms": 931.83,
+            "execution_time_ms": 51.55,
+            "wall_clock_ms": 1003.22,
             "detector_times_ms": {
-                "FanOutDetector": 7.26,
-                "GeneralAnomalyDetector": 0.09,
-                "InflatedTotalsDetector": 0.03,
-                "KeyTypeMismatchDetector": 4.17,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 3.81
+                "FanOutDetector": 9.26,
+                "GeneralAnomalyDetector": 0.1,
+                "InflatedTotalsDetector": 0.05,
+                "KeyTypeMismatchDetector": 3.72,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 3.48
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -381,15 +381,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 14.02,
-            "wall_clock_ms": 304.89,
+            "execution_time_ms": 24.39,
+            "wall_clock_ms": 451.44,
             "detector_times_ms": {
-                "FanOutDetector": 3.24,
-                "GeneralAnomalyDetector": 0.07,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.04,
+                "FanOutDetector": 4.42,
+                "GeneralAnomalyDetector": 0.06,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 1.45,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 0.85
+                "NullJoinKeysDetector": 1.29
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -415,15 +415,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 19.4,
-            "wall_clock_ms": 483.74,
+            "execution_time_ms": 27.46,
+            "wall_clock_ms": 703.0,
             "detector_times_ms": {
-                "FanOutDetector": 3.75,
-                "GeneralAnomalyDetector": 0.05,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.06,
+                "FanOutDetector": 5.64,
+                "GeneralAnomalyDetector": 0.06,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 1.6,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 2.46
+                "NullJoinKeysDetector": 1.49
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -449,15 +449,15 @@
             "suspicious_steps": [
                 "step_3"
             ],
-            "execution_time_ms": 21.97,
-            "wall_clock_ms": 674.69,
+            "execution_time_ms": 40.53,
+            "wall_clock_ms": 1351.33,
             "detector_times_ms": {
-                "FanOutDetector": 2.81,
-                "GeneralAnomalyDetector": 0.05,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.8,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.76
+                "FanOutDetector": 5.23,
+                "GeneralAnomalyDetector": 0.07,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 4.08,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 7.75
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -487,15 +487,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 87.12,
-            "wall_clock_ms": 738.5,
+            "execution_time_ms": 78.17,
+            "wall_clock_ms": 1341.54,
             "detector_times_ms": {
-                "FanOutDetector": 9.75,
-                "GeneralAnomalyDetector": 0.11,
-                "InflatedTotalsDetector": 0.16,
-                "KeyTypeMismatchDetector": 4.26,
-                "LostRowsDetector": 0.03,
-                "NullJoinKeysDetector": 4.04
+                "FanOutDetector": 6.25,
+                "GeneralAnomalyDetector": 0.08,
+                "InflatedTotalsDetector": 0.09,
+                "KeyTypeMismatchDetector": 2.46,
+                "LostRowsDetector": 0.01,
+                "NullJoinKeysDetector": 2.74
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -525,15 +525,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 53.18,
-            "wall_clock_ms": 628.42,
+            "execution_time_ms": 145.44,
+            "wall_clock_ms": 3244.54,
             "detector_times_ms": {
-                "FanOutDetector": 6.2,
-                "GeneralAnomalyDetector": 0.05,
-                "InflatedTotalsDetector": 0.04,
-                "KeyTypeMismatchDetector": 1.65,
-                "LostRowsDetector": 0.02,
-                "NullJoinKeysDetector": 2.62
+                "FanOutDetector": 20.7,
+                "GeneralAnomalyDetector": 0.22,
+                "InflatedTotalsDetector": 0.23,
+                "KeyTypeMismatchDetector": 7.95,
+                "LostRowsDetector": 0.03,
+                "NullJoinKeysDetector": 9.01
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -563,15 +563,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 34.29,
-            "wall_clock_ms": 864.29,
+            "execution_time_ms": 217.94,
+            "wall_clock_ms": 3751.38,
             "detector_times_ms": {
-                "FanOutDetector": 3.78,
-                "GeneralAnomalyDetector": 0.06,
-                "InflatedTotalsDetector": 0.04,
-                "KeyTypeMismatchDetector": 1.9,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.18
+                "FanOutDetector": 24.84,
+                "GeneralAnomalyDetector": 0.22,
+                "InflatedTotalsDetector": 0.26,
+                "KeyTypeMismatchDetector": 8.83,
+                "LostRowsDetector": 0.03,
+                "NullJoinKeysDetector": 8.04
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -601,15 +601,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 74.26,
-            "wall_clock_ms": 795.68,
+            "execution_time_ms": 178.18,
+            "wall_clock_ms": 2461.81,
             "detector_times_ms": {
-                "FanOutDetector": 9.14,
-                "GeneralAnomalyDetector": 0.17,
-                "InflatedTotalsDetector": 0.16,
-                "KeyTypeMismatchDetector": 4.56,
-                "LostRowsDetector": 0.02,
-                "NullJoinKeysDetector": 5.51
+                "FanOutDetector": 20.61,
+                "GeneralAnomalyDetector": 0.67,
+                "InflatedTotalsDetector": 0.39,
+                "KeyTypeMismatchDetector": 10.03,
+                "LostRowsDetector": 0.03,
+                "NullJoinKeysDetector": 7.34
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -639,15 +639,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 22.52,
-            "wall_clock_ms": 545.54,
+            "execution_time_ms": 28.08,
+            "wall_clock_ms": 674.41,
             "detector_times_ms": {
-                "FanOutDetector": 3.38,
-                "GeneralAnomalyDetector": 0.04,
-                "InflatedTotalsDetector": 0.04,
-                "KeyTypeMismatchDetector": 1.28,
+                "FanOutDetector": 4.47,
+                "GeneralAnomalyDetector": 0.06,
+                "InflatedTotalsDetector": 0.05,
+                "KeyTypeMismatchDetector": 1.45,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.41
+                "NullJoinKeysDetector": 1.35
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -677,15 +677,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 32.64,
-            "wall_clock_ms": 499.57,
+            "execution_time_ms": 33.22,
+            "wall_clock_ms": 1361.09,
             "detector_times_ms": {
-                "FanOutDetector": 4.78,
-                "GeneralAnomalyDetector": 0.16,
-                "InflatedTotalsDetector": 0.07,
-                "KeyTypeMismatchDetector": 1.54,
+                "FanOutDetector": 4.87,
+                "GeneralAnomalyDetector": 0.09,
+                "InflatedTotalsDetector": 0.06,
+                "KeyTypeMismatchDetector": 1.65,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 2.45
+                "NullJoinKeysDetector": 1.41
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -715,15 +715,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 41.15,
-            "wall_clock_ms": 613.85,
+            "execution_time_ms": 71.86,
+            "wall_clock_ms": 1392.74,
             "detector_times_ms": {
-                "FanOutDetector": 6.58,
-                "GeneralAnomalyDetector": 0.05,
-                "InflatedTotalsDetector": 0.04,
-                "KeyTypeMismatchDetector": 2.65,
+                "FanOutDetector": 12.78,
+                "GeneralAnomalyDetector": 0.19,
+                "InflatedTotalsDetector": 0.14,
+                "KeyTypeMismatchDetector": 2.69,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.89
+                "NullJoinKeysDetector": 3.42
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -753,15 +753,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 32.23,
-            "wall_clock_ms": 468.0,
+            "execution_time_ms": 134.19,
+            "wall_clock_ms": 927.24,
             "detector_times_ms": {
-                "FanOutDetector": 3.29,
-                "GeneralAnomalyDetector": 0.06,
+                "FanOutDetector": 16.59,
+                "GeneralAnomalyDetector": 0.08,
                 "InflatedTotalsDetector": 0.07,
-                "KeyTypeMismatchDetector": 1.5,
+                "KeyTypeMismatchDetector": 5.09,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 0.92
+                "NullJoinKeysDetector": 1.81
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -791,15 +791,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 30.82,
-            "wall_clock_ms": 514.64,
+            "execution_time_ms": 33.57,
+            "wall_clock_ms": 760.49,
             "detector_times_ms": {
-                "FanOutDetector": 4.72,
+                "FanOutDetector": 4.9,
                 "GeneralAnomalyDetector": 0.06,
-                "InflatedTotalsDetector": 0.04,
-                "KeyTypeMismatchDetector": 1.14,
+                "InflatedTotalsDetector": 0.05,
+                "KeyTypeMismatchDetector": 1.5,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.16
+                "NullJoinKeysDetector": 1.79
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -829,15 +829,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 27.73,
-            "wall_clock_ms": 458.65,
+            "execution_time_ms": 89.11,
+            "wall_clock_ms": 1101.32,
             "detector_times_ms": {
-                "FanOutDetector": 3.16,
-                "GeneralAnomalyDetector": 0.08,
-                "InflatedTotalsDetector": 0.07,
-                "KeyTypeMismatchDetector": 1.53,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.23
+                "FanOutDetector": 9.37,
+                "GeneralAnomalyDetector": 0.07,
+                "InflatedTotalsDetector": 0.06,
+                "KeyTypeMismatchDetector": 4.15,
+                "LostRowsDetector": 0.04,
+                "NullJoinKeysDetector": 2.7
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -867,15 +867,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 32.87,
-            "wall_clock_ms": 632.16,
+            "execution_time_ms": 47.12,
+            "wall_clock_ms": 1002.95,
             "detector_times_ms": {
-                "FanOutDetector": 4.6,
-                "GeneralAnomalyDetector": 0.09,
-                "InflatedTotalsDetector": 0.08,
-                "KeyTypeMismatchDetector": 1.38,
+                "FanOutDetector": 5.79,
+                "GeneralAnomalyDetector": 0.06,
+                "InflatedTotalsDetector": 0.05,
+                "KeyTypeMismatchDetector": 1.6,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 0.85
+                "NullJoinKeysDetector": 1.52
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -905,15 +905,15 @@
                 "step_3",
                 "step_3"
             ],
-            "execution_time_ms": 44.13,
-            "wall_clock_ms": 642.87,
+            "execution_time_ms": 63.68,
+            "wall_clock_ms": 1047.12,
             "detector_times_ms": {
-                "FanOutDetector": 3.21,
-                "GeneralAnomalyDetector": 0.05,
-                "InflatedTotalsDetector": 0.05,
-                "KeyTypeMismatchDetector": 1.71,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 2.1
+                "FanOutDetector": 5.09,
+                "GeneralAnomalyDetector": 0.45,
+                "InflatedTotalsDetector": 0.28,
+                "KeyTypeMismatchDetector": 3.39,
+                "LostRowsDetector": 0.03,
+                "NullJoinKeysDetector": 2.95
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -943,15 +943,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 39.8,
-            "wall_clock_ms": 286.4,
+            "execution_time_ms": 25.89,
+            "wall_clock_ms": 368.38,
             "detector_times_ms": {
-                "FanOutDetector": 10.48,
-                "GeneralAnomalyDetector": 0.09,
-                "InflatedTotalsDetector": 0.04,
-                "KeyTypeMismatchDetector": 2.93,
-                "LostRowsDetector": 0.05,
-                "NullJoinKeysDetector": 2.84
+                "FanOutDetector": 7.09,
+                "GeneralAnomalyDetector": 0.08,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 1.91,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 1.94
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -981,15 +981,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 17.68,
-            "wall_clock_ms": 239.35,
+            "execution_time_ms": 33.82,
+            "wall_clock_ms": 354.81,
             "detector_times_ms": {
-                "FanOutDetector": 4.09,
-                "GeneralAnomalyDetector": 0.05,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.08,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.23
+                "FanOutDetector": 3.94,
+                "GeneralAnomalyDetector": 0.07,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 1.96,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 1.49
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1019,15 +1019,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 15.8,
-            "wall_clock_ms": 239.64,
+            "execution_time_ms": 23.7,
+            "wall_clock_ms": 341.7,
             "detector_times_ms": {
-                "FanOutDetector": 3.43,
+                "FanOutDetector": 4.73,
                 "GeneralAnomalyDetector": 0.06,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.37,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.29
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 1.5,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 1.9
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1057,15 +1057,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 20.12,
-            "wall_clock_ms": 260.31,
+            "execution_time_ms": 32.18,
+            "wall_clock_ms": 372.98,
             "detector_times_ms": {
-                "FanOutDetector": 4.29,
-                "GeneralAnomalyDetector": 0.08,
+                "FanOutDetector": 3.62,
+                "GeneralAnomalyDetector": 0.06,
                 "InflatedTotalsDetector": 0.03,
-                "KeyTypeMismatchDetector": 1.94,
-                "LostRowsDetector": 0.05,
-                "NullJoinKeysDetector": 1.96
+                "KeyTypeMismatchDetector": 1.82,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 1.41
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1095,15 +1095,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 17.45,
-            "wall_clock_ms": 221.14,
+            "execution_time_ms": 82.18,
+            "wall_clock_ms": 659.93,
             "detector_times_ms": {
-                "FanOutDetector": 3.77,
-                "GeneralAnomalyDetector": 0.11,
-                "InflatedTotalsDetector": 0.06,
-                "KeyTypeMismatchDetector": 1.43,
-                "LostRowsDetector": 0.04,
-                "NullJoinKeysDetector": 1.65
+                "FanOutDetector": 19.04,
+                "GeneralAnomalyDetector": 0.2,
+                "InflatedTotalsDetector": 0.1,
+                "KeyTypeMismatchDetector": 9.39,
+                "LostRowsDetector": 0.08,
+                "NullJoinKeysDetector": 8.11
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1129,15 +1129,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 29.14,
-            "wall_clock_ms": 261.89,
+            "execution_time_ms": 71.54,
+            "wall_clock_ms": 428.84,
             "detector_times_ms": {
-                "FanOutDetector": 7.99,
-                "GeneralAnomalyDetector": 0.11,
-                "InflatedTotalsDetector": 0.05,
-                "KeyTypeMismatchDetector": 2.25,
-                "LostRowsDetector": 0.02,
-                "NullJoinKeysDetector": 2.52
+                "FanOutDetector": 15.12,
+                "GeneralAnomalyDetector": 0.09,
+                "InflatedTotalsDetector": 0.1,
+                "KeyTypeMismatchDetector": 3.58,
+                "LostRowsDetector": 1.01,
+                "NullJoinKeysDetector": 3.28
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1167,15 +1167,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 21.44,
-            "wall_clock_ms": 278.91,
+            "execution_time_ms": 45.58,
+            "wall_clock_ms": 382.57,
             "detector_times_ms": {
-                "FanOutDetector": 4.18,
-                "GeneralAnomalyDetector": 0.07,
-                "InflatedTotalsDetector": 0.03,
-                "KeyTypeMismatchDetector": 1.51,
+                "FanOutDetector": 5.99,
+                "GeneralAnomalyDetector": 0.09,
+                "InflatedTotalsDetector": 0.07,
+                "KeyTypeMismatchDetector": 2.51,
                 "LostRowsDetector": 0.02,
-                "NullJoinKeysDetector": 1.6
+                "NullJoinKeysDetector": 2.7
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1205,15 +1205,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 18.1,
-            "wall_clock_ms": 61.28,
+            "execution_time_ms": 47.65,
+            "wall_clock_ms": 115.9,
             "detector_times_ms": {
-                "FanOutDetector": 3.29,
-                "GeneralAnomalyDetector": 0.05,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.25,
-                "LostRowsDetector": 0.02,
-                "NullJoinKeysDetector": 1.24
+                "FanOutDetector": 7.17,
+                "GeneralAnomalyDetector": 0.09,
+                "InflatedTotalsDetector": 0.15,
+                "KeyTypeMismatchDetector": 3.05,
+                "LostRowsDetector": 0.03,
+                "NullJoinKeysDetector": 2.58
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1243,15 +1243,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 21.46,
-            "wall_clock_ms": 238.39,
+            "execution_time_ms": 48.15,
+            "wall_clock_ms": 369.17,
             "detector_times_ms": {
-                "FanOutDetector": 4.16,
-                "GeneralAnomalyDetector": 0.06,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.76,
-                "LostRowsDetector": 0.02,
-                "NullJoinKeysDetector": 1.26
+                "FanOutDetector": 6.15,
+                "GeneralAnomalyDetector": 0.1,
+                "InflatedTotalsDetector": 0.05,
+                "KeyTypeMismatchDetector": 2.73,
+                "LostRowsDetector": 0.03,
+                "NullJoinKeysDetector": 2.11
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1281,15 +1281,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 15.43,
-            "wall_clock_ms": 211.54,
+            "execution_time_ms": 36.14,
+            "wall_clock_ms": 350.84,
             "detector_times_ms": {
-                "FanOutDetector": 2.43,
-                "GeneralAnomalyDetector": 0.05,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 0.91,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 0.89
+                "FanOutDetector": 5.5,
+                "GeneralAnomalyDetector": 0.08,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 2.09,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 2.08
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1319,15 +1319,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 13.15,
-            "wall_clock_ms": 215.49,
+            "execution_time_ms": 22.64,
+            "wall_clock_ms": 377.79,
             "detector_times_ms": {
-                "FanOutDetector": 2.91,
-                "GeneralAnomalyDetector": 0.07,
-                "InflatedTotalsDetector": 0.04,
-                "KeyTypeMismatchDetector": 1.0,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 0.75
+                "FanOutDetector": 3.76,
+                "GeneralAnomalyDetector": 0.06,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 1.38,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 1.36
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1357,15 +1357,15 @@
                 "step_2",
                 "step_2"
             ],
-            "execution_time_ms": 30.56,
-            "wall_clock_ms": 261.3,
+            "execution_time_ms": 35.55,
+            "wall_clock_ms": 510.39,
             "detector_times_ms": {
-                "FanOutDetector": 5.27,
+                "FanOutDetector": 8.3,
                 "GeneralAnomalyDetector": 0.07,
-                "InflatedTotalsDetector": 0.04,
-                "KeyTypeMismatchDetector": 2.27,
-                "LostRowsDetector": 0.02,
-                "NullJoinKeysDetector": 1.32
+                "InflatedTotalsDetector": 0.08,
+                "KeyTypeMismatchDetector": 1.91,
+                "LostRowsDetector": 0.07,
+                "NullJoinKeysDetector": 1.66
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1391,15 +1391,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 13.21,
-            "wall_clock_ms": 52.11,
+            "execution_time_ms": 16.03,
+            "wall_clock_ms": 86.29,
             "detector_times_ms": {
                 "FanOutDetector": 0.05,
-                "GeneralAnomalyDetector": 0.04,
-                "InflatedTotalsDetector": 0.01,
-                "KeyTypeMismatchDetector": 1.2,
+                "GeneralAnomalyDetector": 0.08,
+                "InflatedTotalsDetector": 0.02,
+                "KeyTypeMismatchDetector": 1.57,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.76
+                "NullJoinKeysDetector": 2.9
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1425,15 +1425,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 14.89,
-            "wall_clock_ms": 54.3,
+            "execution_time_ms": 22.01,
+            "wall_clock_ms": 85.57,
             "detector_times_ms": {
-                "FanOutDetector": 0.06,
-                "GeneralAnomalyDetector": 0.08,
-                "InflatedTotalsDetector": 0.04,
-                "KeyTypeMismatchDetector": 1.82,
+                "FanOutDetector": 0.07,
+                "GeneralAnomalyDetector": 0.06,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 2.3,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.04
+                "NullJoinKeysDetector": 2.03
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1459,15 +1459,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 11.18,
-            "wall_clock_ms": 47.68,
+            "execution_time_ms": 16.92,
+            "wall_clock_ms": 96.41,
             "detector_times_ms": {
-                "FanOutDetector": 0.09,
-                "GeneralAnomalyDetector": 0.11,
-                "InflatedTotalsDetector": 0.05,
-                "KeyTypeMismatchDetector": 1.56,
+                "FanOutDetector": 0.18,
+                "GeneralAnomalyDetector": 0.06,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 1.85,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.52
+                "NullJoinKeysDetector": 2.11
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1493,15 +1493,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 13.76,
-            "wall_clock_ms": 47.99,
+            "execution_time_ms": 20.34,
+            "wall_clock_ms": 83.31,
             "detector_times_ms": {
-                "FanOutDetector": 0.07,
-                "GeneralAnomalyDetector": 0.07,
-                "InflatedTotalsDetector": 0.22,
-                "KeyTypeMismatchDetector": 1.52,
+                "FanOutDetector": 0.06,
+                "GeneralAnomalyDetector": 0.06,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 1.65,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 0.93
+                "NullJoinKeysDetector": 1.78
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1527,15 +1527,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 10.49,
-            "wall_clock_ms": 44.98,
+            "execution_time_ms": 24.02,
+            "wall_clock_ms": 76.02,
             "detector_times_ms": {
-                "FanOutDetector": 0.04,
-                "GeneralAnomalyDetector": 2.28,
-                "InflatedTotalsDetector": 0.04,
-                "KeyTypeMismatchDetector": 0.94,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.1
+                "FanOutDetector": 0.17,
+                "GeneralAnomalyDetector": 4.9,
+                "InflatedTotalsDetector": 0.06,
+                "KeyTypeMismatchDetector": 2.36,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 3.12
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1561,15 +1561,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 11.7,
-            "wall_clock_ms": 45.61,
+            "execution_time_ms": 24.45,
+            "wall_clock_ms": 89.22,
             "detector_times_ms": {
-                "FanOutDetector": 0.06,
-                "GeneralAnomalyDetector": 2.04,
-                "InflatedTotalsDetector": 0.04,
-                "KeyTypeMismatchDetector": 1.05,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.28
+                "FanOutDetector": 0.07,
+                "GeneralAnomalyDetector": 4.16,
+                "InflatedTotalsDetector": 0.06,
+                "KeyTypeMismatchDetector": 3.34,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 2.71
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1595,15 +1595,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 10.55,
-            "wall_clock_ms": 49.23,
+            "execution_time_ms": 27.51,
+            "wall_clock_ms": 132.99,
             "detector_times_ms": {
-                "FanOutDetector": 0.05,
-                "GeneralAnomalyDetector": 0.04,
+                "FanOutDetector": 0.06,
+                "GeneralAnomalyDetector": 0.08,
                 "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.1,
+                "KeyTypeMismatchDetector": 1.36,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.41
+                "NullJoinKeysDetector": 2.31
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1629,15 +1629,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 11.66,
-            "wall_clock_ms": 48.66,
+            "execution_time_ms": 22.09,
+            "wall_clock_ms": 77.03,
             "detector_times_ms": {
-                "FanOutDetector": 0.05,
-                "GeneralAnomalyDetector": 0.04,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.07,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.26
+                "FanOutDetector": 0.23,
+                "GeneralAnomalyDetector": 0.09,
+                "InflatedTotalsDetector": 0.04,
+                "KeyTypeMismatchDetector": 3.03,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 2.6
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1663,15 +1663,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 14.78,
-            "wall_clock_ms": 55.89,
+            "execution_time_ms": 40.09,
+            "wall_clock_ms": 159.36,
             "detector_times_ms": {
-                "FanOutDetector": 0.06,
-                "GeneralAnomalyDetector": 0.04,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.79,
-                "LostRowsDetector": 0.02,
-                "NullJoinKeysDetector": 1.87
+                "FanOutDetector": 0.21,
+                "GeneralAnomalyDetector": 0.15,
+                "InflatedTotalsDetector": 0.07,
+                "KeyTypeMismatchDetector": 5.54,
+                "LostRowsDetector": 0.03,
+                "NullJoinKeysDetector": 5.95
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1697,15 +1697,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 13.12,
-            "wall_clock_ms": 53.28,
+            "execution_time_ms": 23.46,
+            "wall_clock_ms": 124.65,
             "detector_times_ms": {
-                "FanOutDetector": 0.05,
+                "FanOutDetector": 0.07,
                 "GeneralAnomalyDetector": 0.06,
                 "InflatedTotalsDetector": 0.03,
-                "KeyTypeMismatchDetector": 1.39,
+                "KeyTypeMismatchDetector": 2.71,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.34
+                "NullJoinKeysDetector": 2.09
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1731,15 +1731,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 12.47,
-            "wall_clock_ms": 51.97,
+            "execution_time_ms": 23.24,
+            "wall_clock_ms": 117.78,
             "detector_times_ms": {
-                "FanOutDetector": 1.65,
-                "GeneralAnomalyDetector": 0.07,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.52,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.36
+                "FanOutDetector": 4.31,
+                "GeneralAnomalyDetector": 0.1,
+                "InflatedTotalsDetector": 0.05,
+                "KeyTypeMismatchDetector": 3.23,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 3.78
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1765,15 +1765,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 20.83,
-            "wall_clock_ms": 59.38,
+            "execution_time_ms": 37.56,
+            "wall_clock_ms": 160.23,
             "detector_times_ms": {
-                "FanOutDetector": 0.06,
-                "GeneralAnomalyDetector": 2.01,
-                "InflatedTotalsDetector": 0.06,
-                "KeyTypeMismatchDetector": 1.61,
+                "FanOutDetector": 0.11,
+                "GeneralAnomalyDetector": 3.72,
+                "InflatedTotalsDetector": 0.13,
+                "KeyTypeMismatchDetector": 2.37,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.02
+                "NullJoinKeysDetector": 3.71
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1799,15 +1799,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 11.04,
-            "wall_clock_ms": 188.58,
+            "execution_time_ms": 40.29,
+            "wall_clock_ms": 542.65,
             "detector_times_ms": {
-                "FanOutDetector": 0.04,
-                "GeneralAnomalyDetector": 0.04,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.02,
-                "LostRowsDetector": 0.0,
-                "NullJoinKeysDetector": 1.02
+                "FanOutDetector": 0.06,
+                "GeneralAnomalyDetector": 0.07,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 4.04,
+                "LostRowsDetector": 0.01,
+                "NullJoinKeysDetector": 2.52
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1833,15 +1833,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 11.29,
-            "wall_clock_ms": 214.55,
+            "execution_time_ms": 17.87,
+            "wall_clock_ms": 417.78,
             "detector_times_ms": {
-                "FanOutDetector": 0.05,
-                "GeneralAnomalyDetector": 0.04,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.04,
-                "LostRowsDetector": 0.0,
-                "NullJoinKeysDetector": 0.99
+                "FanOutDetector": 0.07,
+                "GeneralAnomalyDetector": 0.07,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 2.09,
+                "LostRowsDetector": 0.01,
+                "NullJoinKeysDetector": 2.99
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1867,15 +1867,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 14.69,
-            "wall_clock_ms": 191.95,
+            "execution_time_ms": 43.88,
+            "wall_clock_ms": 457.24,
             "detector_times_ms": {
-                "FanOutDetector": 0.04,
-                "GeneralAnomalyDetector": 3.71,
-                "InflatedTotalsDetector": 0.08,
-                "KeyTypeMismatchDetector": 1.54,
-                "LostRowsDetector": 0.0,
-                "NullJoinKeysDetector": 1.29
+                "FanOutDetector": 0.12,
+                "GeneralAnomalyDetector": 7.09,
+                "InflatedTotalsDetector": 0.11,
+                "KeyTypeMismatchDetector": 4.25,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 3.76
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1901,15 +1901,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 19.14,
-            "wall_clock_ms": 243.78,
+            "execution_time_ms": 37.7,
+            "wall_clock_ms": 447.3,
             "detector_times_ms": {
-                "FanOutDetector": 0.06,
-                "GeneralAnomalyDetector": 1.65,
-                "InflatedTotalsDetector": 0.06,
-                "KeyTypeMismatchDetector": 1.12,
-                "LostRowsDetector": 0.0,
-                "NullJoinKeysDetector": 1.1
+                "FanOutDetector": 0.12,
+                "GeneralAnomalyDetector": 4.1,
+                "InflatedTotalsDetector": 0.15,
+                "KeyTypeMismatchDetector": 3.5,
+                "LostRowsDetector": 0.01,
+                "NullJoinKeysDetector": 1.86
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1935,15 +1935,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 12.77,
-            "wall_clock_ms": 211.02,
+            "execution_time_ms": 28.5,
+            "wall_clock_ms": 401.75,
             "detector_times_ms": {
-                "FanOutDetector": 0.05,
-                "GeneralAnomalyDetector": 0.05,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.2,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.39
+                "FanOutDetector": 0.1,
+                "GeneralAnomalyDetector": 0.17,
+                "InflatedTotalsDetector": 0.13,
+                "KeyTypeMismatchDetector": 4.19,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 3.81
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1969,15 +1969,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 17.58,
-            "wall_clock_ms": 214.62,
+            "execution_time_ms": 24.46,
+            "wall_clock_ms": 552.3,
             "detector_times_ms": {
-                "FanOutDetector": 0.05,
-                "GeneralAnomalyDetector": 0.04,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.0,
-                "LostRowsDetector": 0.0,
-                "NullJoinKeysDetector": 1.4
+                "FanOutDetector": 0.1,
+                "GeneralAnomalyDetector": 0.12,
+                "InflatedTotalsDetector": 0.04,
+                "KeyTypeMismatchDetector": 2.72,
+                "LostRowsDetector": 0.01,
+                "NullJoinKeysDetector": 2.69
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2003,15 +2003,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 12.78,
-            "wall_clock_ms": 197.3,
+            "execution_time_ms": 45.15,
+            "wall_clock_ms": 655.93,
             "detector_times_ms": {
-                "FanOutDetector": 0.07,
-                "GeneralAnomalyDetector": 0.08,
-                "InflatedTotalsDetector": 0.03,
-                "KeyTypeMismatchDetector": 1.87,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.56
+                "FanOutDetector": 0.14,
+                "GeneralAnomalyDetector": 0.14,
+                "InflatedTotalsDetector": 0.06,
+                "KeyTypeMismatchDetector": 6.14,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 5.22
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2037,15 +2037,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 17.16,
-            "wall_clock_ms": 243.59,
+            "execution_time_ms": 43.43,
+            "wall_clock_ms": 672.41,
             "detector_times_ms": {
-                "FanOutDetector": 0.1,
-                "GeneralAnomalyDetector": 2.81,
-                "InflatedTotalsDetector": 0.04,
-                "KeyTypeMismatchDetector": 1.58,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.79
+                "FanOutDetector": 0.06,
+                "GeneralAnomalyDetector": 9.21,
+                "InflatedTotalsDetector": 0.06,
+                "KeyTypeMismatchDetector": 2.32,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 4.07
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2071,15 +2071,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 12.85,
-            "wall_clock_ms": 235.22,
+            "execution_time_ms": 38.81,
+            "wall_clock_ms": 627.64,
             "detector_times_ms": {
-                "FanOutDetector": 0.05,
-                "GeneralAnomalyDetector": 0.04,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.09,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.06
+                "FanOutDetector": 0.1,
+                "GeneralAnomalyDetector": 0.1,
+                "InflatedTotalsDetector": 0.04,
+                "KeyTypeMismatchDetector": 4.94,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 6.21
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2105,15 +2105,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 22.95,
-            "wall_clock_ms": 247.16,
+            "execution_time_ms": 50.55,
+            "wall_clock_ms": 519.44,
             "detector_times_ms": {
-                "FanOutDetector": 0.08,
-                "GeneralAnomalyDetector": 2.93,
-                "InflatedTotalsDetector": 0.05,
-                "KeyTypeMismatchDetector": 1.68,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.1
+                "FanOutDetector": 0.11,
+                "GeneralAnomalyDetector": 6.27,
+                "InflatedTotalsDetector": 0.27,
+                "KeyTypeMismatchDetector": 4.95,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 4.95
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2139,15 +2139,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 13.23,
-            "wall_clock_ms": 212.44,
+            "execution_time_ms": 22.76,
+            "wall_clock_ms": 368.13,
             "detector_times_ms": {
-                "FanOutDetector": 0.05,
-                "GeneralAnomalyDetector": 0.04,
-                "InflatedTotalsDetector": 0.01,
-                "KeyTypeMismatchDetector": 1.02,
-                "LostRowsDetector": 0.0,
-                "NullJoinKeysDetector": 1.3
+                "FanOutDetector": 0.09,
+                "GeneralAnomalyDetector": 0.09,
+                "InflatedTotalsDetector": 0.04,
+                "KeyTypeMismatchDetector": 2.36,
+                "LostRowsDetector": 0.01,
+                "NullJoinKeysDetector": 2.11
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2173,15 +2173,15 @@
             "suspicious_steps": [
                 "step_2"
             ],
-            "execution_time_ms": 14.68,
-            "wall_clock_ms": 219.23,
+            "execution_time_ms": 25.04,
+            "wall_clock_ms": 436.97,
             "detector_times_ms": {
                 "FanOutDetector": 0.06,
-                "GeneralAnomalyDetector": 2.19,
-                "InflatedTotalsDetector": 0.07,
-                "KeyTypeMismatchDetector": 1.28,
+                "GeneralAnomalyDetector": 3.12,
+                "InflatedTotalsDetector": 0.15,
+                "KeyTypeMismatchDetector": 2.77,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.09
+                "NullJoinKeysDetector": 1.86
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2203,15 +2203,15 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 6.29,
-            "wall_clock_ms": 44.03,
+            "execution_time_ms": 9.79,
+            "wall_clock_ms": 96.72,
             "detector_times_ms": {
-                "FanOutDetector": 0.05,
-                "GeneralAnomalyDetector": 0.04,
-                "InflatedTotalsDetector": 0.1,
-                "KeyTypeMismatchDetector": 0.04,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 0.04
+                "FanOutDetector": 0.06,
+                "GeneralAnomalyDetector": 0.05,
+                "InflatedTotalsDetector": 0.02,
+                "KeyTypeMismatchDetector": 0.01,
+                "LostRowsDetector": 0.0,
+                "NullJoinKeysDetector": 0.01
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2233,15 +2233,15 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 7.87,
-            "wall_clock_ms": 40.64,
+            "execution_time_ms": 16.65,
+            "wall_clock_ms": 124.92,
             "detector_times_ms": {
-                "FanOutDetector": 0.04,
-                "GeneralAnomalyDetector": 0.04,
-                "InflatedTotalsDetector": 0.01,
-                "KeyTypeMismatchDetector": 0.01,
-                "LostRowsDetector": 0.0,
-                "NullJoinKeysDetector": 0.01
+                "FanOutDetector": 0.08,
+                "GeneralAnomalyDetector": 0.07,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 0.02,
+                "LostRowsDetector": 0.01,
+                "NullJoinKeysDetector": 0.02
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2263,15 +2263,15 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 4.48,
-            "wall_clock_ms": 38.42,
+            "execution_time_ms": 12.81,
+            "wall_clock_ms": 76.9,
             "detector_times_ms": {
-                "FanOutDetector": 0.04,
-                "GeneralAnomalyDetector": 0.03,
-                "InflatedTotalsDetector": 0.01,
-                "KeyTypeMismatchDetector": 0.01,
-                "LostRowsDetector": 0.0,
-                "NullJoinKeysDetector": 0.01
+                "FanOutDetector": 0.08,
+                "GeneralAnomalyDetector": 0.07,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 0.02,
+                "LostRowsDetector": 0.04,
+                "NullJoinKeysDetector": 0.13
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2293,14 +2293,14 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 12.75,
-            "wall_clock_ms": 68.87,
+            "execution_time_ms": 9.71,
+            "wall_clock_ms": 71.88,
             "detector_times_ms": {
-                "FanOutDetector": 0.07,
-                "GeneralAnomalyDetector": 0.05,
+                "FanOutDetector": 0.05,
+                "GeneralAnomalyDetector": 0.04,
                 "InflatedTotalsDetector": 0.02,
                 "KeyTypeMismatchDetector": 0.01,
-                "LostRowsDetector": 0.01,
+                "LostRowsDetector": 0.0,
                 "NullJoinKeysDetector": 0.01
             },
             "detector_errors": 0,
@@ -2323,15 +2323,15 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 13.78,
-            "wall_clock_ms": 64.75,
+            "execution_time_ms": 10.02,
+            "wall_clock_ms": 64.85,
             "detector_times_ms": {
-                "FanOutDetector": 0.07,
-                "GeneralAnomalyDetector": 0.05,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 0.01,
+                "FanOutDetector": 0.1,
+                "GeneralAnomalyDetector": 0.09,
+                "InflatedTotalsDetector": 0.04,
+                "KeyTypeMismatchDetector": 0.03,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 0.01
+                "NullJoinKeysDetector": 0.02
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2353,15 +2353,15 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 10.67,
-            "wall_clock_ms": 46.35,
+            "execution_time_ms": 12.54,
+            "wall_clock_ms": 97.16,
             "detector_times_ms": {
-                "FanOutDetector": 0.04,
-                "GeneralAnomalyDetector": 0.04,
-                "InflatedTotalsDetector": 0.01,
-                "KeyTypeMismatchDetector": 1.31,
+                "FanOutDetector": 0.07,
+                "GeneralAnomalyDetector": 0.06,
+                "InflatedTotalsDetector": 0.02,
+                "KeyTypeMismatchDetector": 1.57,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.19
+                "NullJoinKeysDetector": 1.65
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2383,15 +2383,15 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 20.74,
-            "wall_clock_ms": 57.54,
+            "execution_time_ms": 27.63,
+            "wall_clock_ms": 99.03,
             "detector_times_ms": {
-                "FanOutDetector": 5.91,
-                "GeneralAnomalyDetector": 0.05,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.34,
+                "FanOutDetector": 8.63,
+                "GeneralAnomalyDetector": 0.12,
+                "InflatedTotalsDetector": 0.04,
+                "KeyTypeMismatchDetector": 2.17,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.5
+                "NullJoinKeysDetector": 2.56
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2413,15 +2413,15 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 14.15,
-            "wall_clock_ms": 51.34,
+            "execution_time_ms": 26.74,
+            "wall_clock_ms": 98.22,
             "detector_times_ms": {
-                "FanOutDetector": 0.05,
+                "FanOutDetector": 0.06,
                 "GeneralAnomalyDetector": 0.06,
-                "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.49,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 1.84,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.19
+                "NullJoinKeysDetector": 3.69
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2443,15 +2443,15 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 6.67,
-            "wall_clock_ms": 44.38,
+            "execution_time_ms": 11.34,
+            "wall_clock_ms": 86.82,
             "detector_times_ms": {
-                "FanOutDetector": 0.04,
-                "GeneralAnomalyDetector": 0.03,
-                "InflatedTotalsDetector": 0.01,
-                "KeyTypeMismatchDetector": 0.01,
-                "LostRowsDetector": 0.0,
-                "NullJoinKeysDetector": 0.01
+                "FanOutDetector": 0.09,
+                "GeneralAnomalyDetector": 0.09,
+                "InflatedTotalsDetector": 0.04,
+                "KeyTypeMismatchDetector": 0.03,
+                "LostRowsDetector": 0.01,
+                "NullJoinKeysDetector": 0.02
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2473,15 +2473,15 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 12.19,
-            "wall_clock_ms": 46.69,
+            "execution_time_ms": 29.77,
+            "wall_clock_ms": 99.26,
             "detector_times_ms": {
-                "FanOutDetector": 0.04,
-                "GeneralAnomalyDetector": 0.03,
-                "InflatedTotalsDetector": 0.01,
-                "KeyTypeMismatchDetector": 0.01,
-                "LostRowsDetector": 0.0,
-                "NullJoinKeysDetector": 0.01
+                "FanOutDetector": 0.09,
+                "GeneralAnomalyDetector": 0.15,
+                "InflatedTotalsDetector": 0.05,
+                "KeyTypeMismatchDetector": 0.04,
+                "LostRowsDetector": 0.03,
+                "NullJoinKeysDetector": 0.04
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2503,15 +2503,15 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 8.52,
-            "wall_clock_ms": 41.11,
+            "execution_time_ms": 14.75,
+            "wall_clock_ms": 78.21,
             "detector_times_ms": {
-                "FanOutDetector": 0.04,
-                "GeneralAnomalyDetector": 0.03,
-                "InflatedTotalsDetector": 0.01,
-                "KeyTypeMismatchDetector": 0.95,
+                "FanOutDetector": 0.1,
+                "GeneralAnomalyDetector": 0.05,
+                "InflatedTotalsDetector": 0.02,
+                "KeyTypeMismatchDetector": 1.56,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.17
+                "NullJoinKeysDetector": 1.36
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2533,15 +2533,15 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 15.16,
-            "wall_clock_ms": 50.16,
+            "execution_time_ms": 40.85,
+            "wall_clock_ms": 106.71,
             "detector_times_ms": {
-                "FanOutDetector": 0.07,
-                "GeneralAnomalyDetector": 0.09,
-                "InflatedTotalsDetector": 0.03,
-                "KeyTypeMismatchDetector": 1.51,
-                "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.16
+                "FanOutDetector": 0.1,
+                "GeneralAnomalyDetector": 0.11,
+                "InflatedTotalsDetector": 0.05,
+                "KeyTypeMismatchDetector": 2.89,
+                "LostRowsDetector": 0.11,
+                "NullJoinKeysDetector": 3.98
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2563,15 +2563,15 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 12.72,
-            "wall_clock_ms": 56.13,
+            "execution_time_ms": 16.81,
+            "wall_clock_ms": 102.1,
             "detector_times_ms": {
-                "FanOutDetector": 0.05,
-                "GeneralAnomalyDetector": 0.05,
+                "FanOutDetector": 0.06,
+                "GeneralAnomalyDetector": 0.06,
                 "InflatedTotalsDetector": 0.02,
-                "KeyTypeMismatchDetector": 1.2,
+                "KeyTypeMismatchDetector": 2.16,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.54
+                "NullJoinKeysDetector": 1.7
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2593,15 +2593,15 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 18.81,
-            "wall_clock_ms": 58.09,
+            "execution_time_ms": 30.8,
+            "wall_clock_ms": 92.39,
             "detector_times_ms": {
-                "FanOutDetector": 0.04,
-                "GeneralAnomalyDetector": 2.23,
-                "InflatedTotalsDetector": 0.05,
-                "KeyTypeMismatchDetector": 1.6,
+                "FanOutDetector": 0.06,
+                "GeneralAnomalyDetector": 2.65,
+                "InflatedTotalsDetector": 0.07,
+                "KeyTypeMismatchDetector": 1.73,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.08
+                "NullJoinKeysDetector": 1.56
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2623,15 +2623,15 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 8.74,
-            "wall_clock_ms": 54.54,
+            "execution_time_ms": 17.42,
+            "wall_clock_ms": 83.09,
             "detector_times_ms": {
-                "FanOutDetector": 0.04,
-                "GeneralAnomalyDetector": 0.04,
-                "InflatedTotalsDetector": 0.01,
-                "KeyTypeMismatchDetector": 1.38,
+                "FanOutDetector": 0.06,
+                "GeneralAnomalyDetector": 0.05,
+                "InflatedTotalsDetector": 0.02,
+                "KeyTypeMismatchDetector": 1.95,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 0.89
+                "NullJoinKeysDetector": 2.89
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2653,14 +2653,14 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 11.56,
-            "wall_clock_ms": 54.72,
+            "execution_time_ms": 15.98,
+            "wall_clock_ms": 69.31,
             "detector_times_ms": {
-                "FanOutDetector": 0.1,
-                "GeneralAnomalyDetector": 0.06,
-                "InflatedTotalsDetector": 0.03,
+                "FanOutDetector": 0.06,
+                "GeneralAnomalyDetector": 0.05,
+                "InflatedTotalsDetector": 0.02,
                 "KeyTypeMismatchDetector": 0.02,
-                "LostRowsDetector": 0.01,
+                "LostRowsDetector": 0.0,
                 "NullJoinKeysDetector": 0.02
             },
             "detector_errors": 0,
@@ -2683,15 +2683,15 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 27.1,
-            "wall_clock_ms": 65.89,
+            "execution_time_ms": 41.33,
+            "wall_clock_ms": 143.36,
             "detector_times_ms": {
-                "FanOutDetector": 9.87,
-                "GeneralAnomalyDetector": 0.06,
+                "FanOutDetector": 9.79,
+                "GeneralAnomalyDetector": 0.12,
                 "InflatedTotalsDetector": 0.03,
-                "KeyTypeMismatchDetector": 1.92,
+                "KeyTypeMismatchDetector": 2.27,
                 "LostRowsDetector": 0.01,
-                "NullJoinKeysDetector": 1.27
+                "NullJoinKeysDetector": 2.54
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2713,15 +2713,15 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
-            "execution_time_ms": 9.56,
-            "wall_clock_ms": 50.72,
+            "execution_time_ms": 40.38,
+            "wall_clock_ms": 158.23,
             "detector_times_ms": {
-                "FanOutDetector": 0.04,
-                "GeneralAnomalyDetector": 0.03,
-                "InflatedTotalsDetector": 0.01,
-                "KeyTypeMismatchDetector": 0.01,
-                "LostRowsDetector": 0.0,
-                "NullJoinKeysDetector": 0.01
+                "FanOutDetector": 0.25,
+                "GeneralAnomalyDetector": 0.19,
+                "InflatedTotalsDetector": 0.05,
+                "KeyTypeMismatchDetector": 0.04,
+                "LostRowsDetector": 0.01,
+                "NullJoinKeysDetector": 0.04
             },
             "detector_errors": 0,
             "detector_error_details": [],

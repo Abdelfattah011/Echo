@@ -1,40 +1,81 @@
--- DEV ONLY: fake benchmark rows (with the fix columns) so Gold has something to calculate.
--- Run migrations 001, 002, 003 and 004 first.
--- Ids start at 900001 so they cannot collide with real identity values.
+-- =====================================================================
+-- Migration 003: Benchmark tables in the Bronze layer
+-- Run AFTER 001 and 002. Existing rows are kept. Safe to run more than once.
+--
+-- Source: M2's benchmark (run_benchmark.py -> benchmark_results.json)
+--   benchmark_results.json = { mode, summary{...per_type}, results[ one per case ] }
+--
+-- Tables: bronze.benchmark_runs -> bronze.benchmark_results
+--   * benchmark_runs    : one row per execution of the benchmark (full / quick)
+--   * benchmark_results : one row per test query (case) inside that execution
+--
+-- Named "benchmark_*" on purpose: bronze.cases already means "a bug ECHO found".
+-- A benchmark case is a TEST QUERY with a known answer, so it is a different thing.
+--
+-- Bronze is RAW: no CHECK constraints on values (same idea as 002).
+-- Quality checks and the scoreboard (Gold) are done in dbt.
+-- =====================================================================
 
--- 0. Remove the fake benchmark rows from earlier (safe to run when there are none)
-DELETE FROM bronze.benchmark_runs WHERE benchmark_run_id >= 900001;   -- cascades to benchmark_results
+-- 1. BENCHMARK_RUNS: one row per benchmark execution --------------------
+CREATE TABLE IF NOT EXISTS bronze.benchmark_runs (
+    benchmark_run_id            INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    mode                        VARCHAR(20)  NOT NULL,       -- 'full' | 'quick'
+    executed_at                 TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    git_commit                  VARCHAR(40),                 -- commit that was tested (set by CI, optional)
+    is_baseline                 BOOLEAN      NOT NULL DEFAULT FALSE,  -- TRUE if this run was saved as baseline.json
 
--- 1. Two quick runs. Run 900001 is imperfect on purpose, so the scoreboard has something to show.
-INSERT INTO bronze.benchmark_runs
-  (benchmark_run_id, mode, executed_at, total_cases, broken_cases, clean_cases, detected_cases, failed_cases,
-   detection_rate, right_step_accuracy, right_step_coverage, false_positives, false_positive_rate)
-  OVERRIDING SYSTEM VALUE VALUES
-  (900001, 'quick', '2026-11-27 10:00+00', 7, 5, 2, 4, 0,  80.00,  75.00,  60.00, 1, 50.00),
-  (900002, 'quick', '2026-11-28 10:00+00', 3, 2, 1, 2, 0, 100.00, 100.00, 100.00, 0,  0.00);
+    -- summary block of benchmark_results.json
+    total_cases                 INT,
+    broken_cases                INT,
+    clean_cases                 INT,
+    detected_cases              INT,
+    failed_cases                INT,
+    detection_rate              NUMERIC,                     -- %
+    right_step_accuracy         NUMERIC,                     -- %
+    right_step_coverage         NUMERIC,                     -- %
+    false_positives             INT,
+    false_positive_rate         NUMERIC,                     -- %
+    average_execution_time_ms   NUMERIC,
+    average_wall_clock_time_ms  NUMERIC,
+    detector_errors             INT,
+    per_type                    JSONB,                       -- summary.per_type, untouched
+    raw_result                  JSONB                        -- the whole benchmark_results.json, untouched
+);
 
--- 2. Run 900001: one miss (TYPE_001), one wrong step (LOST_001), one false alarm (CLEAN_002)
-INSERT INTO bronze.benchmark_results
-  (result_id, benchmark_run_id, case_id, bug_type, expected_step, is_clean,
-   detected, right_step, false_positive,
-   fix_proposed, fix_status, fix_passed, rows_before, rows_after)
-  OVERRIDING SYSTEM VALUE VALUES
-  (900001, 900001, 'FANOUT_001', 'JOIN Fan-out',             'step_2', false, true,  true,  false, true,  'verified',  true,  9000, 3000),
-  (900002, 900001, 'TOTALS_001', 'Inflated Totals',          'step_2', false, true,  true,  false, true,  'verified',  true,  9000, 3000),
-  (900003, 900001, 'LOST_001',   'Lost Rows in a LEFT JOIN', 'step_2', false, true,  false, false, true,  'suggested', false,  500,  500),
-  (900004, 900001, 'NULL_001',   'NULL Join Keys',           'step_2', false, true,  true,  false, false, 'manual',    NULL,  NULL, NULL),
-  (900005, 900001, 'TYPE_001',   'Key Type Mismatch',        'step_2', false, false, false, false, false, 'none',      NULL,  NULL, NULL),
-  (900006, 900001, 'CLEAN_001',  'Clean',                     NULL,    true,  false, false, false, false, 'none',      NULL,  NULL, NULL),
-  (900007, 900001, 'CLEAN_002',  'Clean',                     NULL,    true,  false, false, true,  false, 'none',      NULL,  NULL, NULL);
+-- 2. BENCHMARK_RESULTS: one row per test query --------------------------
+CREATE TABLE IF NOT EXISTS bronze.benchmark_results (
+    result_id               INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    benchmark_run_id        INT          NOT NULL
+                                REFERENCES bronze.benchmark_runs(benchmark_run_id) ON DELETE CASCADE,
+    case_id                 VARCHAR(50)  NOT NULL,           -- e.g. 'FANOUT_001', 'CLEAN_003'
+    bug_type                VARCHAR(100) NOT NULL,           -- taxonomy name, or 'Clean'
+    expected_step           VARCHAR(100),                    -- e.g. 'step_2' (NULL for clean queries)
+    is_clean                BOOLEAN      NOT NULL,
+    sql_text                TEXT,                            -- the test query (from generated_cases.json, optional)
 
--- 3. Run 900002 (newer): everything right, fix fields not filled yet (NULL), so fix_pass_rate must be NULL
-INSERT INTO bronze.benchmark_results
-  (result_id, benchmark_run_id, case_id, bug_type, expected_step, is_clean, detected, right_step, false_positive)
-  OVERRIDING SYSTEM VALUE VALUES
-  (900008, 900002, 'FANOUT_001', 'JOIN Fan-out',      'step_2', false, true,  true,  false),
-  (900009, 900002, 'TYPE_001',   'Key Type Mismatch', 'step_2', false, true,  true,  false),
-  (900010, 900002, 'CLEAN_001',  'Clean',              NULL,    true,  false, false, false);
+    -- what ECHO did
+    detected                BOOLEAN,
+    right_step              BOOLEAN,
+    false_positive          BOOLEAN,
+    detected_bug_types      JSONB,                           -- list of detector labels
+    suspicious_steps        JSONB,                           -- list of step keys
 
--- Expected Gold row for run 900001, bug_type 'ALL':
---   total 7, broken 5, clean 2, detected 4 (detection_rate 80.00), right_step 3 (right_step_rate 75.00, coverage 60.00),
---   false_alarms 1 (false_alarm_rate 50.00), fixes_proposed 3, fixes_passed 2 (fix_pass_rate 66.67)
+    -- speed
+    execution_time_ms       NUMERIC,
+    wall_clock_ms           NUMERIC,
+    detector_times_ms       JSONB,                           -- {"FanOutDetector": 11.16, ...}
+
+    -- problems
+    detector_errors         INT,
+    detector_error_details  JSONB,
+    error                   TEXT,
+
+    created_at              TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    CONSTRAINT uq_benchmark_results_run_case UNIQUE (benchmark_run_id, case_id)
+);
+
+-- 3. Indexes ------------------------------------------------------------
+-- (benchmark_run_id is already covered by the unique constraint above)
+CREATE INDEX IF NOT EXISTS idx_bronze_benchmark_runs_executed_at ON bronze.benchmark_runs(executed_at);
+CREATE INDEX IF NOT EXISTS idx_bronze_benchmark_runs_mode        ON bronze.benchmark_runs(mode);
+CREATE INDEX IF NOT EXISTS idx_bronze_benchmark_results_bug_type ON bronze.benchmark_results(bug_type);

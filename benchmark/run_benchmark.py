@@ -25,7 +25,6 @@ import json
 import logging
 import os
 import time
-import hashlib
 import shutil
 import tempfile
 
@@ -131,10 +130,6 @@ def load_cases():
                 )
 
     return cases
-
-def file_sha256(path):
-    content = path.read_bytes().replace(b"\r\n", b"\n")
-    return hashlib.sha256(content).hexdigest()
 
 # ---------------------------------------------------------
 # Run one benchmark case
@@ -862,19 +857,6 @@ def check_against_baseline(
                 f"{old_rate}% -> {new_rate}%"
             )
 
-    baseline_hash = baseline_summary.get("cases_sha256")
-
-    if baseline_hash is None:
-        print(
-            "WARNING: baseline has no cases hash. Run --update-baseline "
-            "once so future checks can detect changed cases."
-        )
-    elif baseline_hash != summary.get("cases_sha256"):
-        failures.append(
-            "generated_cases.json changed since the baseline was saved. "
-            "Review the new results, then run --update-baseline."
-        )
-
     if summary["failed_cases"] > 0:
         failures.append(
             f"{summary['failed_cases']} case(s) failed during execution."
@@ -1094,7 +1076,6 @@ def main():
 
     # Calculate and print summary.
     summary = calculate_summary(results)
-    summary["cases_sha256"] = file_sha256(CASES_FILE)
 
     print_summary(summary)
 

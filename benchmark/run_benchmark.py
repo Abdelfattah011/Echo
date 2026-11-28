@@ -25,6 +25,8 @@ import json
 import logging
 import os
 import time
+import shutil
+import tempfile
 
 from collections import defaultdict
 from pathlib import Path
@@ -32,6 +34,8 @@ from pathlib import Path
 import duckdb
 
 from Engine.runner.runner import EchoEngineRunner
+from Engine.fixer.fixer import FixGenerator
+from Engine.parser.parser import parse_sql_to_steps
 
 
 # ---------------------------------------------------------
@@ -127,12 +131,12 @@ def load_cases():
 
     return cases
 
-
 # ---------------------------------------------------------
 # Run one benchmark case
 # ---------------------------------------------------------
 
-def run_case(case):
+
+def run_case(case, database_file=DATABASE_FILE):
     case_id = case["case_id"]
     bug_type = case["bug_type"]
     sql = case["sql"]
@@ -145,95 +149,161 @@ def run_case(case):
         "bug_type": bug_type,
         "expected_step": expected_step,
         "is_clean": is_clean,
-
         "detected": False,
         "right_step": False,
         "false_positive": False,
-
         "detected_bug_types": [],
+        "extra_bug_types": [],
         "suspicious_steps": [],
-
         "execution_time_ms": 0.0,
         "wall_clock_ms": 0.0,
         "detector_times_ms": {},
-
         "detector_errors": 0,
         "detector_error_details": [],
-
         "error": None,
+        "fix_proposed": False,
+        "fix_status": "none",
+        "fix_passed": None,
+        "rows_before": None,
+        "rows_after": None,
     }
 
-    connection = None
     started = time.perf_counter()
 
     try:
-        connection = duckdb.connect(
-            str(DATABASE_FILE),
-            read_only=True,
-        )
+        # Create an isolated database copy for this case.
+        with tempfile.TemporaryDirectory(prefix="echo_case_") as temp_dir:
+            case_db = Path(temp_dir) / "case.duckdb"
+            shutil.copy2(database_file, case_db)
 
-        engine = EchoEngineRunner(
-            connection,
-            collect_column_metrics=False,
-        )
+            connection = duckdb.connect(str(case_db))
 
-        analysis = engine.analyze_sql(sql)
+            try:
+                # 1. Run ECHO detection.
+                engine = EchoEngineRunner(
+                    connection,
+                    collect_column_metrics=False,
+                )
 
-        detected_bugs = analysis.get("detected_bugs", [])
+                analysis = engine.analyze_sql(sql)
+                detected_bugs = analysis.get("detected_bugs", [])
 
-        result["detected_bug_types"] = [
-            bug.get("bug_type")
-            for bug in detected_bugs
-        ]
+                result["detected_bug_types"] = [
+                    bug.get("bug_type") for bug in detected_bugs
+                ]
 
-        result["suspicious_steps"] = [
-            bug.get("suspicious_step_id")
-            for bug in detected_bugs
-        ]
+                result["suspicious_steps"] = [
+                    bug.get("suspicious_step_id") for bug in detected_bugs
+                ]
 
-        profiling = analysis.get("profiling", {})
+                profiling = analysis.get("profiling", {})
+                result["execution_time_ms"] = profiling.get("total_ms", 0.0)
+                result["detector_times_ms"] = profiling.get("detectors_ms", {})
 
-        result["execution_time_ms"] = profiling.get(
-            "total_ms", 0.0
-        )
+                detector_errors = analysis.get("detector_errors", [])
+                result["detector_errors"] = len(detector_errors)
+                result["detector_error_details"] = detector_errors
 
-        result["detector_times_ms"] = profiling.get(
-            "detectors_ms", {}
-        )
+                # 2. Evaluate detection.
+                if is_clean:
+                    result["false_positive"] = bool(detected_bugs)
 
-        detector_errors = analysis.get("detector_errors", [])
+                else:
+                    accepted_labels = ACCEPTED_BUG_TYPES[bug_type]
 
-        result["detector_errors"] = len(detector_errors)
-        result["detector_error_details"] = detector_errors
+                    matching_bugs = [
+                        bug for bug in detected_bugs
+                        if bug.get("bug_type") in accepted_labels
+                    ]
 
-        if is_clean:
-            # Any reported bug in a clean case is a false positive.
-            result["false_positive"] = bool(detected_bugs)
+                    result["detected"] = bool(matching_bugs)
 
-        else:
-            accepted_labels = ACCEPTED_BUG_TYPES[bug_type]
+                    result["extra_bug_types"] = sorted({
+                        bug.get("bug_type")
+                        for bug in detected_bugs
+                        if bug.get("bug_type") not in accepted_labels
+                    })
 
-            # Only findings matching the expected bug type count.
-            matching_bugs = [
-                bug
-                for bug in detected_bugs
-                if bug.get("bug_type") in accepted_labels
-            ]
+                    result["right_step"] = any(
+                        bug.get("suspicious_step_id") == expected_step
+                        for bug in matching_bugs
+                    )
 
-            result["detected"] = bool(matching_bugs)
+                # 3. The fix step has its own try/except: if the fixer crashes, the detection
+                #    result above stays valid and the case is not counted as a failed run.
+                try:
+                    if not is_clean and result["detected"]:
+                        steps = parse_sql_to_steps(sql)
+                        generator = FixGenerator()
 
-            # Check the step of the matching detector finding only.
-            result["right_step"] = any(
-                bug.get("suspicious_step_id") == expected_step
-                for bug in matching_bugs
-            )
+                        report = generator.fix_all(
+                            sql,
+                            analysis,
+                            connection,
+                            parsed_steps=steps,
+                        )
+
+                        candidate_sql = None
+
+                        if report.applied:
+                            candidate_sql = report.fixed_sql
+                        elif report.proposed_sql:
+                            candidate_sql = report.proposed_sql
+
+                        result["fix_proposed"] = bool(
+                            candidate_sql
+                            and candidate_sql.strip()
+                            and candidate_sql.strip() != sql.strip()
+                        )
+
+                        if report.applied:
+                            result["fix_status"] = "applied"
+                        elif report.status in ("suggested", "manual"):
+                            result["fix_status"] = report.status
+                        else:
+                            result["fix_status"] = "none"
+
+                        # 4. Verify the fix on fresh database copies.
+                        if result["fix_proposed"]:
+
+                            def connection_factory():
+                                verify_db = (
+                                    Path(temp_dir)
+                                    / f"verify_{time.time_ns()}.duckdb"
+                                )
+                                shutil.copy2(database_file, verify_db)
+                                return duckdb.connect(str(verify_db))
+
+                            verification = generator.verify(
+                                sql,
+                                candidate_sql,
+                                connection_factory,
+                                fixes=report.fixes if report.applied else None,
+                            )
+
+                            result["fix_passed"] = verification.get("passed")
+                            result["rows_before"] = verification.get("rows_before")
+                            result["rows_after"] = verification.get("rows_after")
+
+                            if report.applied:
+                                result["fix_status"] = (
+                                    "verified"
+                                    if result["fix_passed"] is True
+                                    else "applied_unverified"
+                                )
+                except Exception:
+                    logger.exception("Fixer failed for case %s", case_id)
+                    # Do not hide it: a fix that was proposed but could not be verified
+                    # stays fix_proposed=True with fix_passed=None.
+                    if result["fix_proposed"] and result["fix_status"] == "applied":
+                        result["fix_status"] = "applied_unverified"
+
+            finally:
+                connection.close()
 
     except Exception as exc:
         result["error"] = repr(exc)
-        logger.exception(
-            "Failed benchmark case %s",
-            case_id,
-        )
+        logger.exception("Failed benchmark case %s", case_id)
 
     finally:
         result["wall_clock_ms"] = round(
@@ -241,10 +311,8 @@ def run_case(case):
             2,
         )
 
-        if connection is not None:
-            connection.close()
-
     return result
+
 
 
 # ---------------------------------------------------------
@@ -351,6 +419,11 @@ def calculate_summary(results):
         for item in results
     )
 
+    extra_findings_cases = sum(
+    1 for item in broken_cases
+    if item.get("extra_bug_types")
+    )
+
     per_type = {}
 
     for bug_type in ACCEPTED_BUG_TYPES:
@@ -400,6 +473,7 @@ def calculate_summary(results):
 
         "detected_cases": total_detected,
         "failed_cases": len(failed_cases),
+        "extra_findings_cases": extra_findings_cases,
 
         "detection_rate": round(detection_rate, 2),
         "right_step_accuracy": round(right_step_accuracy, 2),
@@ -442,7 +516,7 @@ def print_summary(summary):
     print(f"Right Step Coverage:     {summary['right_step_coverage']}%")
     print(f"False Positives:         {summary['false_positives']}")
     print(f"False Positive Rate:     {summary['false_positive_rate']}%")
-
+    print(f"Extra Findings (cases):  {summary['extra_findings_cases']}")
     print("-" * 68)
 
     print(
@@ -782,6 +856,43 @@ def check_against_baseline(
                 f"{bug_type} detection rate decreased: "
                 f"{old_rate}% -> {new_rate}%"
             )
+
+    if summary["failed_cases"] > 0:
+        failures.append(
+            f"{summary['failed_cases']} case(s) failed during execution."
+        )
+
+    for key in ("right_step_accuracy", "right_step_coverage"):
+        if key in baseline_summary:
+            old_value = baseline_summary[key]
+            new_value = summary[key]
+
+            if new_value < old_value - tolerance:
+                failures.append(
+                    f"{key} decreased: {old_value}% -> {new_value}%"
+                )
+
+    for bug_type in ACCEPTED_BUG_TYPES:
+        old_metrics = baseline_per_type.get(bug_type, {})
+        new_metrics = current_per_type.get(bug_type, {})
+
+        if "right_step_coverage" in old_metrics:
+            old_value = old_metrics["right_step_coverage"]
+            new_value = new_metrics.get("right_step_coverage", 0.0)
+
+            if new_value < old_value - tolerance:
+                failures.append(
+                    f"{bug_type} right step coverage decreased: "
+                    f"{old_value}% -> {new_value}%"
+                )
+
+    for key in ("detector_errors", "extra_findings_cases"):
+        if key in baseline_summary and summary[key] > baseline_summary[key]:
+            failures.append(
+                f"{key} increased: "
+                f"{baseline_summary[key]} -> {summary[key]}"
+            )
+
     # -----------------------------------------------------
     # Result
     # -----------------------------------------------------
@@ -895,6 +1006,12 @@ def main():
     )
 
     parser.add_argument(
+        "--load-db",
+        action="store_true",
+        help="Load this run into PostgreSQL (bronze.benchmark_runs / benchmark_results).",
+    )
+
+    parser.add_argument(
         "--baseline",
         type=Path,
         default=BASELINE_FILE,
@@ -942,6 +1059,8 @@ def main():
         len(cases),
     )
 
+    
+
     results = []
 
     for index, case in enumerate(cases, start=1):
@@ -952,9 +1071,10 @@ def main():
             case["case_id"],
         )
 
-        result = run_case(case)
+        result = run_case(case, DATABASE_FILE)
         results.append(result)
 
+    # Calculate and print summary.
     summary = calculate_summary(results)
 
     print_summary(summary)
@@ -981,6 +1101,16 @@ def main():
             args.baseline,
             mode,
         )
+
+    if args.load_db:
+        from benchmark.load_benchmark import load_benchmark  # lazy: psycopg2 only needed here
+
+        run_id = load_benchmark(
+            {"mode": mode, "summary": summary, "results": results},
+            is_baseline=args.update_baseline,
+            cases_path=CASES_FILE,
+        )
+        logger.info("Benchmark run loaded into Bronze: benchmark_run_id=%s", run_id)
 
     quality_gate_passed = True
 

@@ -488,5 +488,61 @@
         "expected_step": null,
         "sql": "SELECT order_id, amount FROM orders\n           WHERE amount > 100 ORDER BY amount DESC;",
         "is_clean": true
+    },
+    {
+        "case_id": "CLEAN_011",
+        "bug_type": "Clean",
+        "expected_step": null,
+        "sql": "SELECT o.order_id, c.customer_name\n           FROM left_join_orders o LEFT JOIN customers c\n             ON o.customer_id = c.customer_id AND c.status = 'Active';",
+        "is_clean": true
+    },
+    {
+        "case_id": "CLEAN_012",
+        "bug_type": "Clean",
+        "expected_step": null,
+        "sql": "SELECT o.order_id, c.status\n           FROM left_join_orders o LEFT JOIN customers c\n             ON o.customer_id = c.customer_id\n           WHERE c.status IS NULL OR c.status = 'Active';",
+        "is_clean": true
+    },
+    {
+        "case_id": "CLEAN_013",
+        "bug_type": "Clean",
+        "expected_step": null,
+        "sql": "SELECT o.order_id, c.customer_name\n           FROM left_join_orders o LEFT JOIN customers c\n             ON o.customer_id = c.customer_id\n           WHERE o.status = 'Completed';",
+        "is_clean": true
+    },
+    {
+        "case_id": "CLEAN_014",
+        "bug_type": "Clean",
+        "expected_step": null,
+        "sql": "SELECT SUM(o.amount) AS total_revenue\n           FROM orders o JOIN customers c\n             ON o.customer_id = c.customer_id;",
+        "is_clean": true
+    },
+    {
+        "case_id": "CLEAN_015",
+        "bug_type": "Clean",
+        "expected_step": null,
+        "sql": "SELECT a.customer_id, b.customer_name\n           FROM customers a JOIN customers b\n             ON a.customer_id = b.customer_id;",
+        "is_clean": true
+    },
+    {
+        "case_id": "CLEAN_016",
+        "bug_type": "Clean",
+        "expected_step": null,
+        "sql": "SELECT o.order_id, c.customer_name\n           FROM type_mismatch_orders o JOIN customers_text_keys c\n             ON CAST(o.customer_id AS VARCHAR) = c.customer_id;",
+        "is_clean": true
+    },
+    {
+        "case_id": "CLEAN_017",
+        "bug_type": "Clean",
+        "expected_step": null,
+        "sql": "SELECT c.customer_id, COUNT(a.address_id) AS address_count\n           FROM customers c JOIN customer_addresses a\n             ON c.customer_id = a.customer_id\n           GROUP BY c.customer_id;",
+        "is_clean": true
+    },
+    {
+        "case_id": "CLEAN_018",
+        "bug_type": "Clean",
+        "expected_step": null,
+        "sql": "SELECT o.order_id, e.employee_name\n           FROM null_key_orders o JOIN null_key_employees e\n             ON o.sales_rep_id IS NOT DISTINCT FROM e.employee_id;",
+        "is_clean": true
     }
 ]

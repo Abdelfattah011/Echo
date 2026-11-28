@@ -31,7 +31,7 @@ BUG_TYPES = [
 ]
 
 CASES_PER_BUG = 12
-CLEAN_CASES_COUNT = 10
+CLEAN_CASES_COUNT = 18
 EXPECTED_TOTAL_CASES = len(BUG_TYPES) * CASES_PER_BUG + CLEAN_CASES_COUNT
 
 
@@ -400,6 +400,45 @@ def generate_query_cases() -> List[Dict[str, Any]]:
            FROM customer_addresses GROUP BY customer_id;""",
         """SELECT order_id, amount FROM orders
            WHERE amount > 100 ORDER BY amount DESC;""",
+    ]
+
+# Hard clean cases: look risky but are semantically safe.
+    clean_queries += [
+        # 1. Right-side predicate in ON (not WHERE): LEFT JOIN rows are kept.
+        """SELECT o.order_id, c.customer_name
+           FROM left_join_orders o LEFT JOIN customers c
+             ON o.customer_id = c.customer_id AND c.status = 'Active';""",
+        # 2. WHERE explicitly keeps NULL-extended rows.
+        """SELECT o.order_id, c.status
+           FROM left_join_orders o LEFT JOIN customers c
+             ON o.customer_id = c.customer_id
+           WHERE c.status IS NULL OR c.status = 'Active';""",
+        # 3. Filter on the preserved (left) side only.
+        """SELECT o.order_id, c.customer_name
+           FROM left_join_orders o LEFT JOIN customers c
+             ON o.customer_id = c.customer_id
+           WHERE o.status = 'Completed';""",
+        # 4. Many-to-one join: SUM over the many side is not inflated.
+        """SELECT SUM(o.amount) AS total_revenue
+           FROM orders o JOIN customers c
+             ON o.customer_id = c.customer_id;""",
+        # 5. Self-join on a unique key: no fan-out.
+        """SELECT a.customer_id, b.customer_name
+           FROM customers a JOIN customers b
+             ON a.customer_id = b.customer_id;""",
+        # 6. Explicit CAST fixes the type mismatch.
+        """SELECT o.order_id, c.customer_name
+           FROM type_mismatch_orders o JOIN customers_text_keys c
+             ON CAST(o.customer_id AS VARCHAR) = c.customer_id;""",
+        # 7. One-to-many, but grouped by the key and counting the many side.
+        """SELECT c.customer_id, COUNT(a.address_id) AS address_count
+           FROM customers c JOIN customer_addresses a
+             ON c.customer_id = a.customer_id
+           GROUP BY c.customer_id;""",
+        # 8. NULL keys handled deliberately (arguable case).
+        """SELECT o.order_id, e.employee_name
+           FROM null_key_orders o JOIN null_key_employees e
+             ON o.sales_rep_id IS NOT DISTINCT FROM e.employee_id;""",
     ]
 
     for index, sql in enumerate(clean_queries, start=1):

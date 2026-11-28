@@ -250,23 +250,24 @@ class FixGenerator:
         parsed_steps: Optional[List[Dict[str, Any]]] = None,
         bugs: Optional[List[Dict[str, Any]]] = None,
     ) -> FixReport:
-        """Apply every actionable finding of ``analysis["detected_bugs"]`` (or ``bugs``), in order.
-
-        Findings a detector attached as ``evidence["related_findings"]`` (further inflating JOINs
-        of the same query) are processed too, so one run converges instead of fixing one JOIN per run.
-        """
+        """Apply every actionable finding of analysis["detected_bugs"] (or bugs), in order."""
         raw_sql = sql if isinstance(sql, str) else ""
-        original, notes = normalize_sql_input(raw_sql)  # LF endings, no ECHO advisory comments
+        original, notes = normalize_sql_input(raw_sql)
         report = FixReport(applied=False, fixed_sql=original, original_sql=original)
         report.warnings.extend(notes)
+
         try:
             analysis_dict = analysis if isinstance(analysis, dict) else {}
             raw_findings = bugs if bugs is not None else analysis_dict.get("detected_bugs")
-            findings = [b for b in (raw_findings if isinstance(raw_findings, list) else [])
-                        if isinstance(b, dict)]
+            findings = [
+                b for b in (raw_findings if isinstance(raw_findings, list) else [])
+                if isinstance(b, dict)
+            ]
+
             if not original.strip():
                 report.warnings.append("Empty SQL: nothing to fix.")
                 return self._clean_report(report)
+
             if not findings:
                 report.warnings.append("No findings: the query is left untouched.")
                 return self._clean_report(report)
@@ -275,28 +276,96 @@ class FixGenerator:
             if not spans:
                 report.warnings.append("No SQL statement found: nothing to fix.")
                 return self._clean_report(report)
+
             texts = [original[start:end] for start, end in spans]
             steps = parsed_steps if isinstance(parsed_steps, list) else parse_sql_to_steps(original)
             steps = [s for s in steps if isinstance(s, dict)]
             step_map = {s.get("step_id"): s for s in steps}
-            trace = [t for t in (analysis_dict.get("step_trace") or []) if isinstance(t, dict)]
+            trace = [
+                t for t in (analysis_dict.get("step_trace") or [])
+                if isinstance(t, dict)
+            ]
             seen: set = set()
 
-            for bug in self._expand_findings(findings):
-                result = self._fix_one(original, texts, bug, step_map, db_connection, seen, steps, trace)
+            expanded_findings = self._expand_findings(findings)
+
+            # Find JOINs where Lost Rows in a LEFT JOIN was detected.
+            lost_rows_steps = set()
+
+            for bug in expanded_findings:
+                bug_type = str(bug.get("bug_type") or "").lower()
+                evidence = bug.get("evidence")
+                if not isinstance(evidence, dict):
+                    evidence = {}
+
+                if "lost rows in a left join" in bug_type:
+                    join_step = (
+                        evidence.get("join_step_id")
+                        or evidence.get("join_step")
+                        or bug.get("suspicious_step_id")
+                    )
+                    if join_step is not None:
+                        lost_rows_steps.add(str(join_step))
+
+            for bug in expanded_findings:
+                bug_type = str(bug.get("bug_type") or "")
+                evidence = bug.get("evidence")
+                if not isinstance(evidence, dict):
+                    evidence = {}
+
+                bug_step = (
+                    evidence.get("join_step")
+                    or evidence.get("join_step_id")
+                    or bug.get("suspicious_step_id")
+                )
+
+                if (
+                    "fan-out" in bug_type.lower()
+                    and bug_step is not None
+                    and str(bug_step) in lost_rows_steps
+                ):
+                    result = FixResult(
+                        False,
+                        original,
+                        original,
+                        bug_type=bug_type,
+                        target_step=bug.get("suspicious_step_id"),
+                    )
+                    result.warnings.append(
+                        "Fan-out deduplication skipped because a Lost Rows in a LEFT JOIN "
+                        "finding targets the same JOIN. Preserving legitimate one-to-many rows."
+                    )
+                else:
+                    result = self._fix_one(
+                        original,
+                        texts,
+                        bug,
+                        step_map,
+                        db_connection,
+                        seen,
+                        steps,
+                        trace,
+                    )
+
                 report.fixes.append(result)
                 if result.applied:
                     report.applied = True
 
             if report.applied:
                 report.fixed_sql = self._splice(original, spans, texts)
+
             self._summarise_proposals(report, original, spans, texts)
-        except Exception as exc:  # noqa: BLE001 - the fixer must never crash its caller
+
+        except Exception as exc:  # noqa: BLE001
             log.exception("Fix generation failed")
             report.applied = False
             report.fixed_sql = original
-            report.warnings.append(f"Fix generation aborted safely: {type(exc).__name__}: {exc}")
+            report.warnings.append(
+                f"Fix generation aborted safely: {type(exc).__name__}: {exc}"
+            )
+
         return self._clean_report(report)
+
 
     def _summarise_proposals(self, report, original, spans, texts) -> None:
         """Report-level status, the list of proposals and ONE script that applies the non-conflicting ones."""
@@ -516,6 +585,12 @@ class FixGenerator:
                     if "fan-out" in str(b.get("bug_type", "")).lower()
                     and not (b.get("evidence") or {}).get("likely_intentional")]
 
+        def lost_rows_findings(result):
+            return [
+                b for b in bugs_of(result)
+                if "lost rows in a left join" in str(b.get("bug_type", "")).lower()
+            ]
+
         def steps_of(result):
             return [t for t in (result.get("step_trace") or []) if isinstance(t, dict)]
 
@@ -535,21 +610,35 @@ class FixGenerator:
 
         fan_before, fan_after = len(fan_outs(before)), len(fan_outs(after))
         findings_before, findings_after = len(bugs_of(before)), len(bugs_of(after))
+
+        lost_rows_before = len(lost_rows_findings(before))
+        lost_rows_after = len(lost_rows_findings(after))
+
+        strategies = {
+            _as_mapping(f).get("strategy_used")
+            for f in (fixes or [])
+            if _as_mapping(f).get("applied")
+        }
+
         # Fan-out fixes must remove fan-out findings; other fixes (e.g. LEFT JOIN filter moved to
         # ON) are proven by the total number of findings going down.
         def engine_errors(result):  # syntax / reference / runtime failures reported by the runner itself
             return [b for b in bugs_of(result) if b.get("detector") == "EchoEngineRunner"]
 
         errors_fixed = len(engine_errors(after)) < len(engine_errors(before))
+
+        left_join_fix_improved = (
+            "left_join_filter_to_on" in strategies
+            and lost_rows_after < lost_rows_before
+        )
+
         improved = (fan_after < fan_before or (fan_before == 0 and findings_after < findings_before)
-                    or errors_fixed)
+                    or errors_fixed or left_join_fix_improved)
         # Row metrics are mandatory only when the original script could be measured at all.
         metrics_ok = after_metrics["rows"] is not None or before_metrics["rows"] is None
 
         rows_b, rows_a = before_metrics["rows"], after_metrics["rows"]
-        strategies = {
-            _as_mapping(f).get("strategy_used") for f in (fixes or []) if _as_mapping(f).get("applied")
-        }
+        
         dedupe_only = bool(strategies) and strategies <= {"dedupe_right_side_row_number"}
         measurable = rows_b is not None and rows_a is not None
         checks: Dict[str, Optional[bool]] = {
@@ -591,6 +680,7 @@ class FixGenerator:
     # One finding
     # ------------------------------------------------------------------ #
     _STRATEGIES: Tuple[Tuple[str, str], ...] = (
+        ("lost rows in a left join", "left_join_filter_to_on"),
         ("fan-out", "dedupe_right_side_row_number"),
         ("inflated totals", "dedupe_right_side_row_number"),
         ("left join converted", "left_join_filter_to_on"),

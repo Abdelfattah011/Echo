@@ -756,6 +756,21 @@ def api_fix(api_url: str, sql: str, verify: bool = True):
     return _post(api_url, "/fix", {"sql": sql, "verify": verify})
 
 
+def api_save_benchmark(api_url: str, sql: str, in_process: bool = False) -> Tuple[Optional[Dict], Optional[str]]:
+    """POST /save-benchmark (or the same function in-process). Returns (answer, error text)."""
+    if in_process:
+        try:
+            from api.main import SaveBenchmarkRequest, save_benchmark
+
+            return to_plain(save_benchmark(SaveBenchmarkRequest(sql=sql))), None
+        except Exception as exc:  # noqa: BLE001
+            return None, strip_ansi(getattr(exc, "detail", None) or exc)
+    data, err = _post(api_url, "/save-benchmark", {"sql": sql})
+    if err and "returned an error:" in err:
+        err = err.split("returned an error:", 1)[1].strip()
+    return data, err
+
+
 @st.cache_data(ttl=5, show_spinner=False)
 def _cached_health(api_url: str) -> bool:
     try:
@@ -999,7 +1014,7 @@ with side:
 b1, b2, _ = st.columns([1.7, 1, 4], gap="medium")
 run = b1.button("🚀 Investigate, fix and prove", type="primary", use_container_width=True)
 if b2.button("Clear results", use_container_width=True):
-    for k in ("analysis", "fix_result", "verification", "explanation", "api_error"):
+    for k in ("analysis", "fix_result", "verification", "explanation", "api_error", "save_result"):
         st.session_state.pop(k, None)
     st.rerun()
 
@@ -1010,6 +1025,7 @@ if run:
     if not sql.strip():
         st.warning("Enter a SQL query before running.")
     else:
+        st.session_state.pop("save_result", None)
         with st.spinner("Tracing steps, rewriting and verifying…"):
             err: Optional[str] = None
             fix_err: Optional[str] = None
@@ -1302,6 +1318,48 @@ else:
                 f"<div class='dim'>Failed steps after fix: {', '.join(still) if still else 'none'}</div>{err_html}</div>",
                 unsafe_allow_html=True,
             )
+
+        # ---------------- save to benchmark (only after a verified fix) -------
+        if passed is True:
+            section(
+                "Save to benchmark",
+                "Keep this solved case as a permanent test: ECHO must keep catching this bug in future runs.",
+            )
+            if st.button("💾 Save to benchmark", key="save_benchmark_btn",
+                         help="Saves the ORIGINAL query (the one that has the bug)."):
+                with st.spinner("Saving the case…"):
+                    saved_result, saved_error = api_save_benchmark(api_url, original_sql, in_process)
+                st.session_state["save_result"] = {"sql": original_sql, "result": saved_result, "error": saved_error}
+            outcome = as_dict(st.session_state.get("save_result"))
+            if outcome.get("sql") == original_sql:
+                if outcome.get("error"):
+                    st.markdown(
+                        f"<div class='panel t-bad'><span class='badge'>NOT SAVED</span>"
+                        f"<p class='dim' style='margin:12px 0 0;font-size:13px;line-height:1.7'>{esc(outcome['error'])}</p></div>",
+                        unsafe_allow_html=True,
+                    )
+                else:
+                    answer = as_dict(outcome.get("result"))
+                    tone, label = {
+                        "saved": ("ok", "SAVED"),
+                        "duplicate": ("info", "ALREADY SAVED"),
+                        "rejected": ("warn", "NOT SAVED"),
+                    }.get(str(answer.get("status") or ""), ("warn", "NO CLEAR ANSWER"))
+                    facts = " · ".join(
+                        part for part in (
+                            esc(answer.get("case_id")),
+                            esc(answer.get("bug_type")),
+                            f"step {esc(answer.get('expected_step'))}" if answer.get("expected_step") else "",
+                        ) if part
+                    )
+                    st.markdown(
+                        f"<div class='panel t-{tone}'><span class='badge'>{label}</span>"
+                        f"<p class='dim' style='margin:12px 0 0;font-size:13px;line-height:1.7'>"
+                        f"{esc(answer.get('message'), 'The API gave no message.')}</p>"
+                        + (f"<div class='dim mono' style='margin-top:8px'>{facts}</div>" if facts else "")
+                        + "</div>",
+                        unsafe_allow_html=True,
+                    )
 
     # ---------------- explainer -------------------------------------------
     section("Plain-words explanation", "Written from the engine's facts. It cannot change a finding, a number or the verdict.")

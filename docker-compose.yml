@@ -1,18 +1,27 @@
 # Start everything:   docker compose up --build
 #   API        -> http://localhost:8000/docs
 #   Dashboard  -> http://localhost:8501
-# Stop:               docker compose down
+#   PostgreSQL -> localhost:5433  (user echo / password echo / database echo)
+# Stop:               docker compose down      (add -v to also wipe the database)
 #
-# PostgreSQL is optional for now (the API keeps its data in memory), so it sits behind a
-# profile: `docker compose up -d postgres` or `docker compose --profile db up` starts it.
+# PostgreSQL stores the saved benchmark cases and the benchmark results. Its tables are
+# created from db/migrations/*.sql the FIRST time the volume is created.
+# After changing a migration run: docker compose down -v
+
+x-database-url: &database-url postgresql://echo:echo@postgres:5432/echo
 
 services:
   api:
     build: .
     image: echo-app
     command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    environment:
+      DATABASE_URL: *database-url
     ports:
       - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 10s
@@ -25,11 +34,12 @@ services:
     build: .
     image: echo-app
     command: streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0
-    ports:
-      - "8501:8501"
     environment:
       # Inside Docker the API is reached by its service name, not 127.0.0.1.
       ECHO_API_URL: http://api:8000
+      DATABASE_URL: *database-url
+    ports:
+      - "8501:8501"
     depends_on:
       api:
         condition: service_healthy
@@ -37,23 +47,22 @@ services:
 
   postgres:
     image: postgres:16
-    profiles: ["db"]
     environment:
       POSTGRES_USER: echo
       POSTGRES_PASSWORD: echo
       POSTGRES_DB: echo
     ports:
-      - "5432:5432"
+      # 5433 on your machine, so it never clashes with a Postgres you installed yourself.
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-      # Turn this on once db/migrations/001_bronze_layer_schema.sql has its merge-conflict
-      # markers removed, otherwise Postgres stops while loading it:
-      # - ./db/migrations:/docker-entrypoint-initdb.d:ro
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U echo -d echo"]
-      interval: 10s
+      interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 10
+    restart: unless-stopped
 
 volumes:
   pgdata:

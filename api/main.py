@@ -46,7 +46,7 @@ CREATE TABLE customers (customer_id INTEGER, name VARCHAR);
 INSERT INTO customers VALUES (1, 'Ahmed'), (2, 'Mohamed');
 
 CREATE TABLE customer_addresses (customer_id INTEGER, city VARCHAR);
-INSERT INTO customer_addresses VALUES (1, 'Alexandria'), (2, 'Cairo');
+INSERT INTO customer_addresses VALUES (1, 'Alexandria'), (1, 'Cairo'), (1, 'Giza'), (2, 'Cairo'), (2, 'Luxor'), (2, 'Aswan');
 """
 
 

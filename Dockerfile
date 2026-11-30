@@ -7,3 +7,6 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
+
+# The benchmark database is not in git, so build it into the image (Save to benchmark needs it).
+RUN python -m benchmark.data_generator

@@ -43,6 +43,7 @@ class FanOutDetector(BaseBugDetector):
         **kwargs,
     ) -> Optional[Dict[str, Any]]:
         """Strictly compares sequential row counts to catch fan-out on JOIN steps."""
+        return None  # DEMO: deliberately broken to show the quality gate
         if not isinstance(step_trace, list) or len(step_trace) < 2:
             return None
 

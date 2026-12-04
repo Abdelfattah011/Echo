@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: echo-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: python -m uvicorn api.main:app --host 0.0.0.0 --port 8000
+    healthCheckPath: /health
+    plan: free
+    envVars:
+      - key: ECHO_SANDBOX
+        value: "1"
+      - key: ECHO_TIMEOUT_SECONDS
+        value: "15"
+      - key: ECHO_CORS_ORIGINS
+        value: "*"
+
+  - type: web
+    name: echo-dashboard
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: python -m streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port 8501 --server.headless true
+    healthCheckPath: /_stcore/health
+    plan: free
+    envVars:
+      - key: ECHO_API_URL
+        fromService:
+          type: web
+          name: echo-api
+          property: host
+
+databases:
+  - name: echo-postgres
+    plan: free

@@ -148,8 +148,6 @@ services:
 
 volumes:
   pgdata:
-<<<<<<< HEAD
   ollama:
-=======
   ollama:
->>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
+

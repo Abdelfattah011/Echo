@@ -939,13 +939,13 @@ with st.sidebar:
     )
     st.divider()
     st.markdown("#### 🔗 API connection")
-    api_url = st.text_input("API URL endpoint", os.getenv("ECHO_API_URL", "http://127.0.0.1:8000")).strip().rstrip("/")
-    in_process = st.toggle(
-        "In-process engine (no HTTP)",
-        value=False,
-        help="Imports api.main directly instead of calling the API.",
-    )
-    online = in_process or api_health(api_url)
+    api_url = os.getenv("ECHO_API_URL", "http://127.0.0.1:8000").strip().rstrip("/")
+    if api_url and not api_url.startswith(("http://", "https://")):
+        api_url = "https://" + api_url
+    # The Render deployment uses separate dashboard and API services. Keep the
+    # endpoint server-configured so visitors cannot redirect requests elsewhere.
+    in_process = False
+    online = api_health(api_url)
     st.markdown(
         f"<span class='badge live t-{'ok' if online else 'bad'}'>{'ENGINE ONLINE' if online else 'ENGINE OFFLINE'}</span>",
         unsafe_allow_html=True,

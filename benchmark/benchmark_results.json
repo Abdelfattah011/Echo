@@ -1,4 +1,14 @@
 {
+<<<<<<< HEAD
+    "mode": "quick",
+    "summary": {
+        "total_cases": 7,
+        "broken_cases": 5,
+        "clean_cases": 2,
+        "detected_cases": 5,
+        "failed_cases": 0,
+        "extra_findings_cases": 2,
+=======
     "mode": "full",
     "summary": {
         "total_cases": 78,
@@ -7,11 +17,23 @@
         "detected_cases": 60,
         "failed_cases": 0,
         "extra_findings_cases": 23,
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
         "detection_rate": 100.0,
         "right_step_accuracy": 100.0,
         "right_step_coverage": 100.0,
         "false_positives": 0,
         "false_positive_rate": 0.0,
+<<<<<<< HEAD
+        "average_execution_time_ms": 30.23,
+        "average_wall_clock_time_ms": 261.13,
+        "detector_errors": 0,
+        "per_type": {
+            "JOIN Fan-out": {
+                "total": 1,
+                "detected": 1,
+                "detection_rate": 100.0,
+                "right_step": 1,
+=======
         "average_execution_time_ms": 46.73,
         "average_wall_clock_time_ms": 774.66,
         "detector_errors": 0,
@@ -21,38 +43,67 @@
                 "detected": 12,
                 "detection_rate": 100.0,
                 "right_step": 12,
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
                 "right_step_accuracy": 100.0,
                 "right_step_coverage": 100.0
             },
             "Inflated Totals": {
+<<<<<<< HEAD
+                "total": 1,
+                "detected": 1,
+                "detection_rate": 100.0,
+                "right_step": 1,
+=======
                 "total": 12,
                 "detected": 12,
                 "detection_rate": 100.0,
                 "right_step": 12,
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
                 "right_step_accuracy": 100.0,
                 "right_step_coverage": 100.0
             },
             "Lost Rows in a LEFT JOIN": {
+<<<<<<< HEAD
+                "total": 1,
+                "detected": 1,
+                "detection_rate": 100.0,
+                "right_step": 1,
+=======
                 "total": 12,
                 "detected": 12,
                 "detection_rate": 100.0,
                 "right_step": 12,
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
                 "right_step_accuracy": 100.0,
                 "right_step_coverage": 100.0
             },
             "NULL Join Keys": {
+<<<<<<< HEAD
+                "total": 1,
+                "detected": 1,
+                "detection_rate": 100.0,
+                "right_step": 1,
+=======
                 "total": 12,
                 "detected": 12,
                 "detection_rate": 100.0,
                 "right_step": 12,
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
                 "right_step_accuracy": 100.0,
                 "right_step_coverage": 100.0
             },
             "Key Type Mismatch": {
+<<<<<<< HEAD
+                "total": 1,
+                "detected": 1,
+                "detection_rate": 100.0,
+                "right_step": 1,
+=======
                 "total": 12,
                 "detected": 12,
                 "detection_rate": 100.0,
                 "right_step": 12,
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
                 "right_step_accuracy": 100.0,
                 "right_step_coverage": 100.0
             }
@@ -74,6 +125,17 @@
             "suspicious_steps": [
                 "step_2"
             ],
+<<<<<<< HEAD
+            "execution_time_ms": 95.26,
+            "wall_clock_ms": 816.25,
+            "detector_times_ms": {
+                "FanOutDetector": 7.27,
+                "GeneralAnomalyDetector": 0.06,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 1.56,
+                "LostRowsDetector": 0.01,
+                "NullJoinKeysDetector": 0.97
+=======
             "execution_time_ms": 80.1,
             "wall_clock_ms": 1620.88,
             "detector_times_ms": {
@@ -83,6 +145,7 @@
                 "KeyTypeMismatchDetector": 3.63,
                 "LostRowsDetector": 0.02,
                 "NullJoinKeysDetector": 3.64
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -94,6 +157,8 @@
             "rows_after": 10000
         },
         {
+<<<<<<< HEAD
+=======
             "case_id": "FANOUT_002",
             "bug_type": "JOIN Fan-out",
             "expected_step": "step_2",
@@ -468,6 +533,7 @@
             "rows_after": 3895
         },
         {
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
             "case_id": "TOTALS_001",
             "bug_type": "Inflated Totals",
             "expected_step": "step_2",
@@ -486,6 +552,17 @@
                 "step_2",
                 "step_2"
             ],
+<<<<<<< HEAD
+            "execution_time_ms": 34.91,
+            "wall_clock_ms": 476.36,
+            "detector_times_ms": {
+                "FanOutDetector": 3.28,
+                "GeneralAnomalyDetector": 0.05,
+                "InflatedTotalsDetector": 0.05,
+                "KeyTypeMismatchDetector": 0.99,
+                "LostRowsDetector": 0.01,
+                "NullJoinKeysDetector": 1.0
+=======
             "execution_time_ms": 28.45,
             "wall_clock_ms": 901.29,
             "detector_times_ms": {
@@ -913,6 +990,7 @@
                 "KeyTypeMismatchDetector": 4.77,
                 "LostRowsDetector": 0.01,
                 "NullJoinKeysDetector": 5.16
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -942,6 +1020,17 @@
                 "step_2",
                 "step_2"
             ],
+<<<<<<< HEAD
+            "execution_time_ms": 22.78,
+            "wall_clock_ms": 229.14,
+            "detector_times_ms": {
+                "FanOutDetector": 5.45,
+                "GeneralAnomalyDetector": 0.05,
+                "InflatedTotalsDetector": 0.02,
+                "KeyTypeMismatchDetector": 0.99,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 0.84
+=======
             "execution_time_ms": 23.22,
             "wall_clock_ms": 859.52,
             "detector_times_ms": {
@@ -951,6 +1040,7 @@
                 "KeyTypeMismatchDetector": 2.63,
                 "LostRowsDetector": 0.02,
                 "NullJoinKeysDetector": 2.18
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -962,6 +1052,8 @@
             "rows_after": 13
         },
         {
+<<<<<<< HEAD
+=======
             "case_id": "LOST_ROWS_002",
             "bug_type": "Lost Rows in a LEFT JOIN",
             "expected_step": "step_2",
@@ -1376,6 +1468,7 @@
             "rows_after": 12
         },
         {
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
             "case_id": "NULL_KEYS_001",
             "bug_type": "NULL Join Keys",
             "expected_step": "step_2",
@@ -1390,6 +1483,17 @@
             "suspicious_steps": [
                 "step_2"
             ],
+<<<<<<< HEAD
+            "execution_time_ms": 16.3,
+            "wall_clock_ms": 42.6,
+            "detector_times_ms": {
+                "FanOutDetector": 0.05,
+                "GeneralAnomalyDetector": 0.05,
+                "InflatedTotalsDetector": 0.02,
+                "KeyTypeMismatchDetector": 1.01,
+                "LostRowsDetector": 0.01,
+                "NullJoinKeysDetector": 1.0
+=======
             "execution_time_ms": 17.94,
             "wall_clock_ms": 82.37,
             "detector_times_ms": {
@@ -1773,6 +1877,7 @@
                 "KeyTypeMismatchDetector": 5.38,
                 "LostRowsDetector": 0.02,
                 "NullJoinKeysDetector": 4.21
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1798,6 +1903,17 @@
             "suspicious_steps": [
                 "step_2"
             ],
+<<<<<<< HEAD
+            "execution_time_ms": 16.33,
+            "wall_clock_ms": 182.92,
+            "detector_times_ms": {
+                "FanOutDetector": 0.04,
+                "GeneralAnomalyDetector": 0.04,
+                "InflatedTotalsDetector": 0.02,
+                "KeyTypeMismatchDetector": 0.95,
+                "LostRowsDetector": 0.0,
+                "NullJoinKeysDetector": 1.05
+=======
             "execution_time_ms": 38.42,
             "wall_clock_ms": 855.37,
             "detector_times_ms": {
@@ -1807,6 +1923,7 @@
                 "KeyTypeMismatchDetector": 4.72,
                 "LostRowsDetector": 0.01,
                 "NullJoinKeysDetector": 4.03
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -1818,6 +1935,8 @@
             "rows_after": 12
         },
         {
+<<<<<<< HEAD
+=======
             "case_id": "TYPE_MISMATCH_002",
             "bug_type": "Key Type Mismatch",
             "expected_step": "step_2",
@@ -2192,6 +2311,7 @@
             "rows_after": 6
         },
         {
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
             "case_id": "CLEAN_001",
             "bug_type": "Clean",
             "expected_step": null,
@@ -2202,6 +2322,17 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
+<<<<<<< HEAD
+            "execution_time_ms": 12.8,
+            "wall_clock_ms": 43.45,
+            "detector_times_ms": {
+                "FanOutDetector": 0.05,
+                "GeneralAnomalyDetector": 0.04,
+                "InflatedTotalsDetector": 0.01,
+                "KeyTypeMismatchDetector": 0.01,
+                "LostRowsDetector": 0.0,
+                "NullJoinKeysDetector": 0.01
+=======
             "execution_time_ms": 24.94,
             "wall_clock_ms": 155.73,
             "detector_times_ms": {
@@ -2211,6 +2342,7 @@
                 "KeyTypeMismatchDetector": 0.07,
                 "LostRowsDetector": 0.01,
                 "NullJoinKeysDetector": 0.07
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
             },
             "detector_errors": 0,
             "detector_error_details": [],
@@ -2232,6 +2364,17 @@
             "detected_bug_types": [],
             "extra_bug_types": [],
             "suspicious_steps": [],
+<<<<<<< HEAD
+            "execution_time_ms": 13.23,
+            "wall_clock_ms": 37.18,
+            "detector_times_ms": {
+                "FanOutDetector": 0.05,
+                "GeneralAnomalyDetector": 0.04,
+                "InflatedTotalsDetector": 0.01,
+                "KeyTypeMismatchDetector": 0.01,
+                "LostRowsDetector": 0.0,
+                "NullJoinKeysDetector": 0.01
+=======
             "execution_time_ms": 26.48,
             "wall_clock_ms": 189.55,
             "detector_times_ms": {
@@ -2721,6 +2864,7 @@
                 "KeyTypeMismatchDetector": 0.07,
                 "LostRowsDetector": 0.01,
                 "NullJoinKeysDetector": 0.07
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
             },
             "detector_errors": 0,
             "detector_error_details": [],

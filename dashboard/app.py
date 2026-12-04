@@ -953,13 +953,8 @@ with st.sidebar:
     with st.expander("🧠 Explainer (local Ollama)"):
         st.selectbox("Mode", ["Auto (environment)", "Ollama (local)", "Deterministic only"], key="llm_mode",
                      help="Code always decides. The LLM only words the explanation; any doubt falls back to the deterministic text.")
-<<<<<<< HEAD
         st.text_input("Ollama base URL", os.getenv("ECHO_LLM_BASE_URL", "http://localhost:11434/v1"), key="llm_url")
         st.text_input("Model", os.getenv("ECHO_LLM_MODEL", "llama3.2"), key="llm_model")
-=======
-        st.text_input("Ollama base URL", "http://localhost:11434/v1", key="llm_url")
-        st.text_input("Model", "llama3.2", key="llm_model")
->>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63
         if st.button("Check connection", key="llm_check"):
             health = check_llm(st.session_state["llm_url"], st.session_state["llm_model"])
             if not health.get("ok"):

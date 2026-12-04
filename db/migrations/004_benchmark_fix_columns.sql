@@ -1,0 +1,6 @@
+ALTER TABLE bronze.benchmark_results
+    ADD COLUMN IF NOT EXISTS fix_proposed BOOLEAN,
+    ADD COLUMN IF NOT EXISTS fix_status VARCHAR(30),
+    ADD COLUMN IF NOT EXISTS fix_passed BOOLEAN,
+    ADD COLUMN IF NOT EXISTS rows_before BIGINT,
+    ADD COLUMN IF NOT EXISTS rows_after BIGINT;

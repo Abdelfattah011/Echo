@@ -1,0 +1,123 @@
+{
+    "full": {
+        "summary": {
+            "total_cases": 78,
+            "broken_cases": 60,
+            "clean_cases": 18,
+            "detected_cases": 60,
+            "failed_cases": 0,
+            "extra_findings_cases": 23,
+            "detection_rate": 100.0,
+            "right_step_accuracy": 100.0,
+            "right_step_coverage": 100.0,
+            "false_positives": 0,
+            "false_positive_rate": 0.0,
+            "average_execution_time_ms": 42.46,
+            "average_wall_clock_time_ms": 569.12,
+            "detector_errors": 0,
+            "per_type": {
+                "JOIN Fan-out": {
+                    "total": 12,
+                    "detected": 12,
+                    "detection_rate": 100.0,
+                    "right_step": 12,
+                    "right_step_accuracy": 100.0,
+                    "right_step_coverage": 100.0
+                },
+                "Inflated Totals": {
+                    "total": 12,
+                    "detected": 12,
+                    "detection_rate": 100.0,
+                    "right_step": 12,
+                    "right_step_accuracy": 100.0,
+                    "right_step_coverage": 100.0
+                },
+                "Lost Rows in a LEFT JOIN": {
+                    "total": 12,
+                    "detected": 12,
+                    "detection_rate": 100.0,
+                    "right_step": 12,
+                    "right_step_accuracy": 100.0,
+                    "right_step_coverage": 100.0
+                },
+                "NULL Join Keys": {
+                    "total": 12,
+                    "detected": 12,
+                    "detection_rate": 100.0,
+                    "right_step": 12,
+                    "right_step_accuracy": 100.0,
+                    "right_step_coverage": 100.0
+                },
+                "Key Type Mismatch": {
+                    "total": 12,
+                    "detected": 12,
+                    "detection_rate": 100.0,
+                    "right_step": 12,
+                    "right_step_accuracy": 100.0,
+                    "right_step_coverage": 100.0
+                }
+            }
+        }
+    },
+    "quick": {
+        "summary": {
+            "total_cases": 7,
+            "broken_cases": 5,
+            "clean_cases": 2,
+            "detected_cases": 5,
+            "failed_cases": 0,
+            "extra_findings_cases": 2,
+            "detection_rate": 100.0,
+            "right_step_accuracy": 100.0,
+            "right_step_coverage": 100.0,
+            "false_positives": 0,
+            "false_positive_rate": 0.0,
+            "average_execution_time_ms": 50.3,
+            "average_wall_clock_time_ms": 60.92,
+            "detector_errors": 0,
+            "per_type": {
+                "JOIN Fan-out": {
+                    "total": 1,
+                    "detected": 1,
+                    "detection_rate": 100.0,
+                    "right_step": 1,
+                    "right_step_accuracy": 100.0,
+                    "right_step_coverage": 100.0
+                },
+                "Inflated Totals": {
+                    "total": 1,
+                    "detected": 1,
+                    "detection_rate": 100.0,
+                    "right_step": 1,
+                    "right_step_accuracy": 100.0,
+                    "right_step_coverage": 100.0
+                },
+                "Lost Rows in a LEFT JOIN": {
+                    "total": 1,
+                    "detected": 1,
+                    "detection_rate": 100.0,
+                    "right_step": 1,
+                    "right_step_accuracy": 100.0,
+                    "right_step_coverage": 100.0
+                },
+                "NULL Join Keys": {
+                    "total": 1,
+                    "detected": 1,
+                    "detection_rate": 100.0,
+                    "right_step": 1,
+                    "right_step_accuracy": 100.0,
+                    "right_step_coverage": 100.0
+                },
+                "Key Type Mismatch": {
+                    "total": 1,
+                    "detected": 1,
+                    "detection_rate": 100.0,
+                    "right_step": 1,
+                    "right_step_accuracy": 100.0,
+                    "right_step_coverage": 100.0
+                }
+            }
+
+        }
+    }
+}

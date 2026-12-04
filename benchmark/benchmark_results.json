@@ -1,0 +1,301 @@
+{
+    "mode": "quick",
+    "summary": {
+        "total_cases": 7,
+        "broken_cases": 5,
+        "clean_cases": 2,
+        "detected_cases": 5,
+        "failed_cases": 0,
+        "extra_findings_cases": 2,
+        "detection_rate": 100.0,
+        "right_step_accuracy": 100.0,
+        "right_step_coverage": 100.0,
+        "false_positives": 0,
+        "false_positive_rate": 0.0,
+        "average_execution_time_ms": 30.23,
+        "average_wall_clock_time_ms": 261.13,
+        "detector_errors": 0,
+        "per_type": {
+            "JOIN Fan-out": {
+                "total": 1,
+                "detected": 1,
+                "detection_rate": 100.0,
+                "right_step": 1,
+                "right_step_accuracy": 100.0,
+                "right_step_coverage": 100.0
+            },
+            "Inflated Totals": {
+                "total": 1,
+                "detected": 1,
+                "detection_rate": 100.0,
+                "right_step": 1,
+                "right_step_accuracy": 100.0,
+                "right_step_coverage": 100.0
+            },
+            "Lost Rows in a LEFT JOIN": {
+                "total": 1,
+                "detected": 1,
+                "detection_rate": 100.0,
+                "right_step": 1,
+                "right_step_accuracy": 100.0,
+                "right_step_coverage": 100.0
+            },
+            "NULL Join Keys": {
+                "total": 1,
+                "detected": 1,
+                "detection_rate": 100.0,
+                "right_step": 1,
+                "right_step_accuracy": 100.0,
+                "right_step_coverage": 100.0
+            },
+            "Key Type Mismatch": {
+                "total": 1,
+                "detected": 1,
+                "detection_rate": 100.0,
+                "right_step": 1,
+                "right_step_accuracy": 100.0,
+                "right_step_coverage": 100.0
+            }
+        }
+    },
+    "results": [
+        {
+            "case_id": "FANOUT_001",
+            "bug_type": "JOIN Fan-out",
+            "expected_step": "step_2",
+            "is_clean": false,
+            "detected": true,
+            "right_step": true,
+            "false_positive": false,
+            "detected_bug_types": [
+                "Possible JOIN Fan-out"
+            ],
+            "extra_bug_types": [],
+            "suspicious_steps": [
+                "step_2"
+            ],
+            "execution_time_ms": 95.26,
+            "wall_clock_ms": 816.25,
+            "detector_times_ms": {
+                "FanOutDetector": 7.27,
+                "GeneralAnomalyDetector": 0.06,
+                "InflatedTotalsDetector": 0.03,
+                "KeyTypeMismatchDetector": 1.56,
+                "LostRowsDetector": 0.01,
+                "NullJoinKeysDetector": 0.97
+            },
+            "detector_errors": 0,
+            "detector_error_details": [],
+            "error": null,
+            "fix_proposed": true,
+            "fix_status": "verified",
+            "fix_passed": true,
+            "rows_before": 30000,
+            "rows_after": 10000
+        },
+        {
+            "case_id": "TOTALS_001",
+            "bug_type": "Inflated Totals",
+            "expected_step": "step_2",
+            "is_clean": false,
+            "detected": true,
+            "right_step": true,
+            "false_positive": false,
+            "detected_bug_types": [
+                "Possible JOIN Fan-out",
+                "Inflated Aggregate"
+            ],
+            "extra_bug_types": [
+                "Possible JOIN Fan-out"
+            ],
+            "suspicious_steps": [
+                "step_2",
+                "step_2"
+            ],
+            "execution_time_ms": 34.91,
+            "wall_clock_ms": 476.36,
+            "detector_times_ms": {
+                "FanOutDetector": 3.28,
+                "GeneralAnomalyDetector": 0.05,
+                "InflatedTotalsDetector": 0.05,
+                "KeyTypeMismatchDetector": 0.99,
+                "LostRowsDetector": 0.01,
+                "NullJoinKeysDetector": 1.0
+            },
+            "detector_errors": 0,
+            "detector_error_details": [],
+            "error": null,
+            "fix_proposed": true,
+            "fix_status": "verified",
+            "fix_passed": true,
+            "rows_before": 1,
+            "rows_after": 1
+        },
+        {
+            "case_id": "LOST_ROWS_001",
+            "bug_type": "Lost Rows in a LEFT JOIN",
+            "expected_step": "step_2",
+            "is_clean": false,
+            "detected": true,
+            "right_step": true,
+            "false_positive": false,
+            "detected_bug_types": [
+                "Lost Rows in a LEFT JOIN",
+                "Possible JOIN Fan-out"
+            ],
+            "extra_bug_types": [
+                "Possible JOIN Fan-out"
+            ],
+            "suspicious_steps": [
+                "step_2",
+                "step_2"
+            ],
+            "execution_time_ms": 22.78,
+            "wall_clock_ms": 229.14,
+            "detector_times_ms": {
+                "FanOutDetector": 5.45,
+                "GeneralAnomalyDetector": 0.05,
+                "InflatedTotalsDetector": 0.02,
+                "KeyTypeMismatchDetector": 0.99,
+                "LostRowsDetector": 0.02,
+                "NullJoinKeysDetector": 0.84
+            },
+            "detector_errors": 0,
+            "detector_error_details": [],
+            "error": null,
+            "fix_proposed": true,
+            "fix_status": "verified",
+            "fix_passed": true,
+            "rows_before": 5,
+            "rows_after": 13
+        },
+        {
+            "case_id": "NULL_KEYS_001",
+            "bug_type": "NULL Join Keys",
+            "expected_step": "step_2",
+            "is_clean": false,
+            "detected": true,
+            "right_step": true,
+            "false_positive": false,
+            "detected_bug_types": [
+                "NULL Join Keys"
+            ],
+            "extra_bug_types": [],
+            "suspicious_steps": [
+                "step_2"
+            ],
+            "execution_time_ms": 16.3,
+            "wall_clock_ms": 42.6,
+            "detector_times_ms": {
+                "FanOutDetector": 0.05,
+                "GeneralAnomalyDetector": 0.05,
+                "InflatedTotalsDetector": 0.02,
+                "KeyTypeMismatchDetector": 1.01,
+                "LostRowsDetector": 0.01,
+                "NullJoinKeysDetector": 1.0
+            },
+            "detector_errors": 0,
+            "detector_error_details": [],
+            "error": null,
+            "fix_proposed": false,
+            "fix_status": "none",
+            "fix_passed": null,
+            "rows_before": null,
+            "rows_after": null
+        },
+        {
+            "case_id": "TYPE_MISMATCH_001",
+            "bug_type": "Key Type Mismatch",
+            "expected_step": "step_2",
+            "is_clean": false,
+            "detected": true,
+            "right_step": true,
+            "false_positive": false,
+            "detected_bug_types": [
+                "Join Key Type Mismatch"
+            ],
+            "extra_bug_types": [],
+            "suspicious_steps": [
+                "step_2"
+            ],
+            "execution_time_ms": 16.33,
+            "wall_clock_ms": 182.92,
+            "detector_times_ms": {
+                "FanOutDetector": 0.04,
+                "GeneralAnomalyDetector": 0.04,
+                "InflatedTotalsDetector": 0.02,
+                "KeyTypeMismatchDetector": 0.95,
+                "LostRowsDetector": 0.0,
+                "NullJoinKeysDetector": 1.05
+            },
+            "detector_errors": 0,
+            "detector_error_details": [],
+            "error": null,
+            "fix_proposed": true,
+            "fix_status": "verified",
+            "fix_passed": true,
+            "rows_before": 12,
+            "rows_after": 12
+        },
+        {
+            "case_id": "CLEAN_001",
+            "bug_type": "Clean",
+            "expected_step": null,
+            "is_clean": true,
+            "detected": false,
+            "right_step": false,
+            "false_positive": false,
+            "detected_bug_types": [],
+            "extra_bug_types": [],
+            "suspicious_steps": [],
+            "execution_time_ms": 12.8,
+            "wall_clock_ms": 43.45,
+            "detector_times_ms": {
+                "FanOutDetector": 0.05,
+                "GeneralAnomalyDetector": 0.04,
+                "InflatedTotalsDetector": 0.01,
+                "KeyTypeMismatchDetector": 0.01,
+                "LostRowsDetector": 0.0,
+                "NullJoinKeysDetector": 0.01
+            },
+            "detector_errors": 0,
+            "detector_error_details": [],
+            "error": null,
+            "fix_proposed": false,
+            "fix_status": "none",
+            "fix_passed": null,
+            "rows_before": null,
+            "rows_after": null
+        },
+        {
+            "case_id": "CLEAN_002",
+            "bug_type": "Clean",
+            "expected_step": null,
+            "is_clean": true,
+            "detected": false,
+            "right_step": false,
+            "false_positive": false,
+            "detected_bug_types": [],
+            "extra_bug_types": [],
+            "suspicious_steps": [],
+            "execution_time_ms": 13.23,
+            "wall_clock_ms": 37.18,
+            "detector_times_ms": {
+                "FanOutDetector": 0.05,
+                "GeneralAnomalyDetector": 0.04,
+                "InflatedTotalsDetector": 0.01,
+                "KeyTypeMismatchDetector": 0.01,
+                "LostRowsDetector": 0.0,
+                "NullJoinKeysDetector": 0.01
+            },
+            "detector_errors": 0,
+            "detector_error_details": [],
+            "error": null,
+            "fix_proposed": false,
+            "fix_status": "none",
+            "fix_passed": null,
+            "rows_before": null,
+            "rows_after": null
+        }
+    ]
+}

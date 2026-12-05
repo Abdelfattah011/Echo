@@ -112,7 +112,7 @@ class FanOutDetector(BaseBugDetector):
                 relation_sql=details.get("target_relation_sql"),
                 key_columns=right_columns,
             )
-        
+
         aggregate = aggregates.get(item["scope"])
         impact = self._aggregate_impact(
             step, details, aggregate, proof, conn
@@ -312,7 +312,7 @@ class FanOutDetector(BaseBugDetector):
                 return "impacted"
             return "unknown"
         return "unknown"
-    
+
     def _get_duplicate_key_details(self, conn, prefix, relation_sql, key_columns):
         """Return repeated join-key values and their counts."""
         if conn is None or not relation_sql or not key_columns:
@@ -343,4 +343,3 @@ class FanOutDetector(BaseBugDetector):
         except Exception as exc:  # noqa: BLE001 - best-effort evidence
             logger.debug("duplicate key lookup failed: %s", exc)
             return []
-    

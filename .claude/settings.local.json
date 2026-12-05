@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest tests/test_analyzer.py -v --tb=short)",
+      "Bash(python -m pytest tests/test_analyzer.py::FalsePositiveTests::test_clean_queries_stay_quiet -v --tb=long)",
+      "Bash(python -m pytest tests/test_analyzer.py::FalsePositiveTests::test_clean_queries_stay_quiet tests/test_analyzer.py::SyntaxTests::test_missing_from_unique_table -v --tb=short)",
+      "Bash(python -m pytest tests/test_analyzer.py::SyntaxTests::test_missing_from_unique_table tests/test_analyzer.py::SemanticTests::test_aggregate_in_where -v --tb=short)",
+      "Bash(python -m pytest tests/test_analyzer.py::LogicalTests::test_left_join_filter_in_where tests/test_analyzer.py::RobustnessTests::test_large_valid_query_is_fast -v --tb=short)",
+      "Bash(python -m pytest tests/test_universal_sql.py -v --tb=short)",
+      "Bash(python -c ' *)",
+      "Bash(python -m pytest tests/test_universal_sql.py::test_repair_cases -k \"test2_missing_from\" -v --tb=short)",
+      "Bash(python -m pytest tests/test_universal_sql.py::test_repair_cases -v --tb=short)",
+      "Bash(python -m pytest tests/test_universal_sql.py::test_repair_cases -k \"test5_missing_paren\" -v --tb=short)",
+      "Bash(python -m pytest tests/test_universal_sql.py::test_repair_cases -k \"test7_and_instead_of_or\" -v --tb=short)",
+      "Bash(python -m pytest tests/test_universal_sql.py::test_repair_cases -k \"test10_incorrect_group_by\" -v --tb=short)",
+      "Bash(python -m pytest tests/test_universal_sql.py::test_repair_cases -k \"test11_duplicate_counting\" -v --tb=short)",
+      "Bash(python -m pytest tests/test_universal_sql.py::test_repair_cases -k \"test12_left_join_filter\" -v --tb=short)",
+      "Bash(python -m pytest tests/test_universal_sql.py::test_repair_cases tests/test_analyzer.py -v --tb=line)",
+      "Bash(python -m pytest tests/test_universal_sql.py::test_repair_cases -v --tb=line)",
+      "Bash(python -m pytest tests/test_universal_sql.py::test_repair_cases -k \"test15\" -v --tb=short)",
+      "Bash(python -m pytest tests/test_universal_sql.py::test_repair_cases -k \"test15\" -v)",
+      "Bash(python -m pytest tests/test_analyzer.py tests/test_universal_sql.py -v --tb=line)",
+      "Bash(python -m pytest tests/test_analyzer.py -v --tb=line)",
+      "Bash(python -m pytest tests/test_universal_sql.py -v --tb=line)",
+      "Bash(python -m pytest tests/test_analyzer.py tests/test_universal_sql.py --tb=no -q)",
+      "Bash(python -m pytest tests/test_universal_sql.py tests/test_analyzer.py --tb=no -q)",
+      "Bash(python -m pytest tests/test_universal_sql.py::test_repair_cases tests/test_analyzer.py --tb=no -q)",
+      "Bash(python -m pytest tests/test_analyzer.py --tb=short -q)",
+      "Bash(python -c \"from Engine.analyzer import analyze; print\\('ECHO Universal SQL Analyzer ready for use'\\)\")",
+      "Bash(streamlit run *)"
+    ]
+  }
+}

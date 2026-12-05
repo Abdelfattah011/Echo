@@ -1,8 +1,8 @@
-
+import logging
 from typing import Any, Dict, List, Optional
-
 from Engine.detectors.base_detector import BaseBugDetector
 
+logger = logging.getLogger(__name__)
 
 class LostRowsDetector(BaseBugDetector):
     """Detect LEFT JOIN operations effectively converted to INNER JOIN by WHERE filters."""

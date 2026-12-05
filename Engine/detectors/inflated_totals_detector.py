@@ -54,7 +54,7 @@ class InflatedTotalsDetector(BaseBugDetector):
         *args,
         **kwargs,
     ) -> Optional[Dict[str, Any]]:
-        
+
         logger.debug("Inflated Totals Detector started.")
         flow = self.collect_row_flow(parsed_steps, step_trace)
 

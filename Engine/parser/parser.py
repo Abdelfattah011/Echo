@@ -798,7 +798,7 @@ class _StepBuilder:
             "BASE_TABLE", base_info["alias"] or base_info["table"] or "base",
             f"Load base relation '{base_label}'",
             self._sql(from_node), scope, prefix, from_sql, measure_expr, alias_map,
-            measure_tables=measure_tables,measures=measures,
+            measure_tables=measure_tables, measures=measures,
         )
 
         # ---- joins (cumulative) --------------------------------------------- #
@@ -858,7 +858,7 @@ class _StepBuilder:
                 f"Perform {join_type} JOIN with '{info['table'] or join_alias}'",
                 self._sql(join), scope, prefix, from_sql, measure_expr, alias_map,
                 measure_tables=measure_tables,
-                join_details=details,measures=measures,
+                join_details=details, measures=measures,
             )
 
         # ---- where ---------------------------------------------------------- #

@@ -16,6 +16,7 @@ from decimal import Decimal
 from Engine import detectors
 from Engine.detectors.base_detector import SEVERITY_RANK, BaseBugDetector
 from Engine.parser.parser import DEFAULT_DIALECT, check_query_is_read_only, parse_sql_to_steps
+from Engine.utils.idempotent_sql import make_create_table_if_not_exists
 
 log = logging.getLogger("echo.runner")
 
@@ -218,7 +219,7 @@ class EchoEngineRunner:
                 entry["sum_value"] = float(value) if value is not None else None
             except Exception:  # noqa: BLE001
                 entry["sum_value"] = None
-    
+
         if (self.collect_column_metrics and sql and entry["row_count"]
                 and entry["row_count"] <= self.metrics_row_limit):
             try:
@@ -385,6 +386,7 @@ class EchoEngineRunner:
 
     def analyze_query(self, query, parsed_steps):
         started = time.perf_counter()
+        query = make_create_table_if_not_exists(query)
         steps = self._normalize_steps(parsed_steps)
         order = {s.get("step_id"): i for i, s in enumerate(steps)}
         self._close_session()
@@ -444,8 +446,7 @@ class EchoEngineRunner:
                     "A table or column does not exist. Read the database message in the description "
                     "(it often says 'Did you mean ...'). Tables available here: "
                     + ", ".join(available_tables)
-                    + ". If your table is not listed, create it in the script (CREATE TABLE ...; INSERT ...) "
-                    "before the query."
+                    + ". Tip: Don't forget to provide your CREATE TABLE schema or ensure the columns match the demo data."
                 )
             bugs.append({
                 "bug_type": self._failure_bug_type(entry),

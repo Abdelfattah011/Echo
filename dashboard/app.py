@@ -9,6 +9,9 @@ session_state contract:
     verification  verify() metrics         explanation  explainer output
     api_error     last error message
 """
+import os
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
 import difflib
 import html
 import importlib
@@ -24,6 +27,23 @@ import requests
 import sqlglot
 import streamlit as st
 from sqlglot import expressions as exp
+
+import sys as _sys
+from pathlib import Path as _Path
+
+for _root in _Path(__file__).resolve().parents:  # make `Engine` importable whatever the working directory is
+    if (_root / "Engine").is_dir():
+        if str(_root) not in _sys.path:
+            _sys.path.insert(0, str(_root))
+        break
+
+try:  # SQL checker (syntax / schema / dialect). Optional: the dashboard works without it.
+    from Engine.analyzer import Schema as SqlSchema, analyze as sql_analyze
+    from Engine.analyzer.streamlit_panel import render_sql_check
+    SQL_CHECK_ERROR = None
+except Exception as _err:  # noqa: BLE001 - the checker is optional; show WHY it is missing instead of hiding it
+    SqlSchema = sql_analyze = render_sql_check = None
+    SQL_CHECK_ERROR = f"{type(_err).__name__}: {_err}"
 
 st.set_page_config(
     page_title="ECHO | SQL Debugging & Proof",
@@ -845,7 +865,7 @@ padding:16px 18px;box-shadow:var(--shadow)}
 .kpi .s{font:500 11.5px 'JetBrains Mono',monospace;color:var(--c)}
 
 /* pipeline stepper: dots and line on top, labels underneath (no line through the text) */
-.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:10px 0 4px}
+.stages{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:10px 0 4px}
 .stage{position:relative;padding:30px 10px 4px 0;font-size:13px}
 .stage::before{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;background:var(--c)}
 .stage::after{content:"";position:absolute;left:20px;right:10px;top:13px;height:1px;background:var(--line2)}
@@ -939,10 +959,12 @@ with st.sidebar:
     )
     st.divider()
     st.markdown("#### 🔗 API connection")
-    api_url = st.text_input("API URL endpoint", os.getenv("ECHO_API_URL", "http://127.0.0.1:8000")).strip().rstrip("/")
+    api_url = st.text_input("API URL endpoint", os.getenv("ECHO_API_URL", "http://127.0.0.1:8000"),
+                            key="api_url_input").strip().rstrip("/")
     in_process = st.toggle(
         "In-process engine (no HTTP)",
         value=False,
+        key="in_process_toggle",
         help="Imports api.main directly instead of calling the API.",
     )
     online = in_process or api_health(api_url)
@@ -950,6 +972,9 @@ with st.sidebar:
         f"<span class='badge live t-{'ok' if online else 'bad'}'>{'ENGINE ONLINE' if online else 'ENGINE OFFLINE'}</span>",
         unsafe_allow_html=True,
     )
+    st.divider()
+    st.markdown("#### 🔗 Quick links")
+    st.page_link("pages/1_Scoreboard.py", label="Benchmark Scoreboard", icon="📊")
     with st.expander("🧠 Explainer (local Ollama)"):
         st.selectbox("Mode", ["Auto (environment)", "Ollama (local)", "Deterministic only"], key="llm_mode",
                      help="Code always decides. The LLM only words the explanation; any doubt falls back to the deterministic text.")
@@ -963,6 +988,13 @@ with st.sidebar:
                 st.warning(f"Server is up but the model is missing. Run: ollama pull {strip_ansi(st.session_state['llm_model'])}")
             else:
                 st.success(f"Ollama is up. {len(health.get('models') or [])} model(s) installed.")
+    with st.expander("🔎 SQL checker settings"):
+        st.selectbox("SQL dialect", ["duckdb", "sqlite", "mysql", "postgres", "mssql"], key="chk_dialect",
+                     help="duckdb = the dialect ECHO runs and writes its fixes in.")
+        st.text_area("Schema (CREATE TABLE statements, optional)", key="chk_schema", height=140,
+                     help="Without a schema, table and column names are never reported as missing.")
+        st.checkbox("The schema above is complete", value=True, key="chk_schema_complete",
+                    help="Untick it if some tables are missing from the text: missing names become 'potential'.")
     st.markdown("#### ⚡ System modules")
     st.markdown(
         "".join(
@@ -1012,15 +1044,49 @@ with side:
         unsafe_allow_html=True,
     )
 b1, b2, _ = st.columns([1.7, 1, 4], gap="medium")
-run = b1.button("🚀 Investigate, fix and prove", type="primary", use_container_width=True)
-if b2.button("Clear results", use_container_width=True):
-    for k in ("analysis", "fix_result", "verification", "explanation", "api_error", "save_result"):
+run = b1.button("🚀 Investigate, fix and prove", type="primary", use_container_width=True, key="run_btn",
+                help="Traces the query, detects bugs, fixes and proves the fix, explains it, "
+                     "and checks syntax / schema / dialect (the SQL is never executed by the checker).")
+if b2.button("Clear results", use_container_width=True, key="clear_btn"):
+    for k in ("analysis", "fix_result", "verification", "explanation", "api_error", "save_result", "sql_check"):
         st.session_state.pop(k, None)
     st.rerun()
 
 # =====================================================================
 # PIPELINE (code decides, explainer explains)
 # =====================================================================
+def check_sql_text(text: str) -> Dict[str, Any]:
+    """Run the SQL checker (it never executes the SQL). Always returns a dict, never raises."""
+    if sql_analyze is None:
+        return {"sql": text, "unavailable": SQL_CHECK_ERROR or "unknown error"}
+    try:
+        schema_text = st.session_state.get("chk_schema", "") or ""
+        schema = SqlSchema.from_ddl(schema_text) if schema_text.strip() else None
+        return {
+            "sql": text,
+            "schema_warnings": list(schema.warnings) if schema else [],
+            "result": sql_analyze(text, schema, st.session_state.get("chk_dialect", "duckdb"),
+                                  bool(st.session_state.get("chk_schema_complete", True))),
+        }
+    except Exception as exc:  # noqa: BLE001 - the checker must never break the investigation
+        return {"sql": text, "unavailable": f"{type(exc).__name__}: {exc}"}
+
+
+# Stage 1 of the pipeline: the checker looks at the editor SQL first. When it has a validated correction,
+# the engine (run, detect, fix, verify) continues on the corrected query instead of the broken one.
+engine_sql = sql
+if run and sql.strip():
+    _pre = check_sql_text(sql)
+    st.session_state["sql_check"] = _pre
+    _res = as_dict(_pre.get("result"))
+    if (_res.get("fixed_query") and _res["fixed_query"] != sql
+            and as_dict(_res.get("validation")).get("status") in ("valid", "valid_syntax")):
+        engine_sql = _res["fixed_query"]
+        st.session_state["engine_sql"] = engine_sql
+    else:
+        st.session_state.pop("engine_sql", None)
+    st.session_state.pop("fix_check", None)
+
 if run:
     if not sql.strip():
         st.warning("Enter a SQL query before running.")
@@ -1032,27 +1098,27 @@ if run:
             analysis_raw: Any = None
             fix_raw: Any = None
             if in_process:
-                analysis_raw = runner_adapter(sql)
+                analysis_raw = runner_adapter(engine_sql)
                 if analysis_raw is None:
                     err = "In-process engine failed. Run Streamlit from the project root so api.main is importable."
                 else:
                     try:
                         from api.main import FixRequest, fix as fix_endpoint
 
-                        fix_raw = to_plain(fix_endpoint(FixRequest(sql=sql, verify=True)))
+                        fix_raw = to_plain(fix_endpoint(FixRequest(sql=engine_sql, verify=True)))
                     except Exception as exc:  # noqa: BLE001
                         fix_err = f"In-process fix failed: {strip_ansi(exc)}"
             else:
-                analysis_raw, err = api_investigate(api_url, sql)
+                analysis_raw, err = api_investigate(api_url, engine_sql)
                 if not err:
-                    fix_raw, fix_err = api_fix(api_url, sql, True)
+                    fix_raw, fix_err = api_fix(api_url, engine_sql, True)
         if err:
             st.session_state["api_error"] = err
             for k in ("analysis", "fix_result", "verification", "explanation"):
                 st.session_state.pop(k, None)
         else:
             analysis_plain = as_dict(to_plain(analysis_raw))
-            fix_norm = normalize_fix(fix_raw, sql)
+            fix_norm = normalize_fix(fix_raw, engine_sql)
             try:
                 explanation = explainer_adapter(
                     fix_norm["analysis"] or analysis_plain, fix_norm, fix_norm["verification"]
@@ -1067,6 +1133,34 @@ if run:
                 api_error=fix_err,
                 explanation=explanation,
             )
+            if fix_norm.get("applied"):  # ECHO's own fix goes back through the checker (same dialect)
+                st.session_state["fix_check"] = check_sql_text(fix_norm["fixed_sql"])
+
+def render_check_block() -> None:
+    """The checker is stage 1 of the pipeline: one line when clean, expanded when it found problems."""
+    chk = as_dict(st.session_state.get("sql_check"))
+    if not chk:
+        return
+    if chk.get("unavailable"):
+        st.caption("SQL checker unavailable (" + strip_ansi(chk["unavailable"]) + "). Copy Engine/analyzer/ into the "
+                   "project root and restart. The rest of the pipeline is not affected.")
+        return
+    res = as_dict(chk.get("result"))
+    if not res or render_sql_check is None:
+        return
+    status = res.get("status")
+    label = {"ok": "✅ SQL check: no problems", "warning": "⚠️ SQL check: potential issues",
+             "error": "❌ SQL check: problems found"}.get(status, "SQL check")
+    label += f" · {as_dict(res.get('validation')).get('status', 'unavailable')} · {res.get('dialect', '')}"
+    if st.session_state.get("engine_sql"):
+        label += " · the pipeline ran on the corrected query"
+    with st.expander(label, expanded=status != "ok"):
+        if chk.get("sql") != sql:
+            st.caption("The editor changed since this check; press 'Investigate, fix and prove' again to refresh it.")
+        for _w in as_list(chk.get("schema_warnings")):
+            st.caption(strip_ansi(_w))
+        render_sql_check(res, key_prefix="chk", editor_key="sql_input")
+
 
 analysis = as_dict(st.session_state.get("analysis"))
 fix = as_dict(st.session_state.get("fix_result"))
@@ -1079,6 +1173,7 @@ for _note in as_list(fix.get("input_notes")):
     st.caption(strip_ansi(_note))
 
 if not analysis:
+    render_check_block()
     st.markdown(
         """<div class='panel' style='text-align:center;padding:60px 24px;margin-top:28px'>
     <div style='font-size:46px;color:var(--brand)'>◈</div>
@@ -1127,10 +1222,13 @@ else:
     k4.markdown(kpi("Verification", verdict[0], verdict[1], verdict[2]), unsafe_allow_html=True)
 
     fixed_ok = bool(fix.get("applied"))
+    _cs = as_dict(as_dict(st.session_state.get("sql_check")).get("result")).get("status")
     st.markdown(
         "<div class='panel'><div class='stages'>"
         + "".join(
             (
+                stage("Check", {"ok": "clean", "warning": "potential", "error": "issues"}.get(_cs, "n/a"),
+                      {"ok": "ok", "warning": "warn", "error": "bad"}.get(_cs, "idle")),
                 stage("Parse", "syntax error" if syntax else "ok", "bad" if syntax else "ok"),
                 stage("Run", "failed" if failed else "ok", "bad" if failed else "ok"),
                 stage("Detect", f"{len(bugs)} finding(s)" if bugs else "clean", "warn" if bugs else "ok"),
@@ -1142,6 +1240,8 @@ else:
         + "</div></div>",
         unsafe_allow_html=True,
     )
+
+    render_check_block()
 
     # ---------------- fix and proof ---------------------------------------
     section("Fix and proof", "Rewrites SQL when safe and verified, or provides a structured fix and telemetry proof.")
@@ -1262,6 +1362,10 @@ else:
                     unsafe_allow_html=True,
                 )
     else:
+        _fv = as_dict(as_dict(as_dict(st.session_state.get("fix_check")).get("result")).get("validation"))
+        if _fv:
+            st.caption(f"SQL checker on the fixed query: {strip_ansi(_fv.get('status'))} "
+                       f"({strip_ansi(_fv.get('method'))})")
         t_fixed, t_diff = st.tabs(["Fixed SQL", "Original vs fixed"])
         with t_fixed:
             st.code(fixed_sql, language="sql")

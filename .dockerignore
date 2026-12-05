@@ -1,3 +1,19 @@
+<<<<<<< HEAD
+# Keep secrets and junk out of the image (the Dockerfile does COPY . .)
+.env
+.env.*
+.venv/
+venv/
+.git/
+__pycache__/
+*.pyc
+*.duckdb
+*.log
+benchmark/results/
+# dbt build output
+**/target/
+**/dbt_packages/
+=======
 .git
 .github
 .venv
@@ -6,3 +22,4 @@ __pycache__
 *.pyc
 benchmark/results
 db/bronze.schema.png
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63

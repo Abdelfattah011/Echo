@@ -1,18 +1,34 @@
-# Start everything:   docker compose up --build
-#   API        -> http://localhost:8000/docs
-#   Dashboard  -> http://localhost:8501
-# Stop:               docker compose down
+# ONE command starts everything (API + dashboard + PostgreSQL + Ollama, model downloaded automatically):
+#     docker compose up --build -d
 #
-# PostgreSQL is optional for now (the API keeps its data in memory), so it sits behind a
-# profile: `docker compose up -d postgres` or `docker compose --profile db up` starts it.
+#   Dashboard  -> http://localhost:8501
+#   API        -> http://localhost:8000/docs
+#   PostgreSQL -> localhost:5433   (user echo / password echo / database echo)
+#   Ollama     -> http://localhost:11434
+#
+# One-off jobs (not started by "up"):
+#     docker compose --profile tools run --rm benchmark     # run the benchmark and load it into PostgreSQL
+#     docker compose --profile tools run --rm dbt           # build silver + gold tables and run the dbt tests
+#
+# Change the model:  ECHO_LLM_MODEL=qwen2.5-coder:7b docker compose up -d   (or put it in .env)
+# Stop:              docker compose down      (add -v to ALSO wipe the database and the downloaded models)
+# After changing a migration in db/migrations: docker compose down -v
+
+x-database-url: &database-url postgresql://echo:echo@postgres:5432/echo
+x-llm-model: &llm-model ${ECHO_LLM_MODEL:-llama3.2}
 
 services:
   api:
     build: .
     image: echo-app
     command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    environment:
+      DATABASE_URL: *database-url
     ports:
       - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 10s
@@ -25,11 +41,18 @@ services:
     build: .
     image: echo-app
     command: streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+    environment:
+      # Inside Docker, services reach each other by service name, never by localhost.
+      ECHO_API_URL: http://api:8000
+      DATABASE_URL: *database-url
+      # The explainer runs inside the dashboard. If Ollama is down or the model is still downloading,
+      # the dashboard simply shows the deterministic explanation (nothing breaks).
+      ECHO_LLM_PROVIDER: ollama
+      ECHO_LLM_BASE_URL: http://ollama:11434/v1
+      ECHO_LLM_MODEL: *llm-model
+      ECHO_LLM_TIMEOUT: "90"
     ports:
       - "8501:8501"
-    environment:
-      # Inside Docker the API is reached by its service name, not 127.0.0.1.
-      ECHO_API_URL: http://api:8000
     depends_on:
       api:
         condition: service_healthy
@@ -37,23 +60,96 @@ services:
 
   postgres:
     image: postgres:16
-    profiles: ["db"]
     environment:
       POSTGRES_USER: echo
       POSTGRES_PASSWORD: echo
       POSTGRES_DB: echo
     ports:
-      - "5432:5432"
+      # 5433 on your machine, so it never clashes with a Postgres you installed yourself.
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-      # Turn this on once db/migrations/001_bronze_layer_schema.sql has its merge-conflict
-      # markers removed, otherwise Postgres stops while loading it:
-      # - ./db/migrations:/docker-entrypoint-initdb.d:ro
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U echo -d echo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- Ollama (local LLM, offline)
+  ollama:
+    image: ollama/ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama          # downloaded models survive restarts
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 10
+    restart: unless-stopped
+    # NVIDIA GPU (optional): uncomment
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  # Downloads the model once (skipped quickly when it is already in the volume), then exits.
+  # Progress:  docker compose logs -f ollama-pull
+  ollama-pull:
+    image: ollama/ollama
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["ollama pull $${MODEL}"]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      MODEL: *llm-model
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+
+  # ---------------------------------------------------------------- one-off jobs
+  benchmark:
+    build: .
+    image: echo-app
+    profiles: ["tools"]
+    command: python -m benchmark.run_benchmark --quick --load-db
+    environment:
+      DATABASE_URL: *database-url
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  dbt:
+    image: python:3.12-slim
+    profiles: ["tools"]
+    working_dir: /dbt
+    # Set DBT_DIR in .env if your dbt folder (the one with dbt_project.yml) is not ./echo_dbt
+    volumes:
+      - ${DBT_DIR:-./echo_dbt}:/dbt
+    environment:
+      ECHO_DB_HOST: postgres
+      ECHO_DB_USER: echo
+      ECHO_DB_PASSWORD: echo
+      ECHO_DB_NAME: echo
+    command: >
+      sh -c "pip install -q dbt-postgres &&
+             dbt deps --profiles-dir . &&
+             dbt run --profiles-dir . &&
+             dbt test --profiles-dir ."
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   pgdata:
+<<<<<<< HEAD
+  ollama:
+=======
+  ollama:
+>>>>>>> 827ad7df780e0245e86fcb6086adf133d0383e63

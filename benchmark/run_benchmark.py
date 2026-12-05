@@ -87,7 +87,12 @@ ACCEPTED_BUG_TYPES = {
 # Load and validate benchmark cases
 # ---------------------------------------------------------
 
-def load_cases():
+def load_cases(include_saved=True):
+    """Cases from generated_cases.json, plus the active saved cases from PostgreSQL.
+
+    Saved cases need DATABASE_URL. Without it (for example in GitHub Actions) only the
+    JSON cases are returned. Use include_saved=False to ignore saved cases on purpose.
+    """
     if not CASES_FILE.exists():
         raise FileNotFoundError(
             f"Benchmark cases file not found: {CASES_FILE}"
@@ -128,6 +133,20 @@ def load_cases():
                     f"Unknown bug type in case {case['case_id']}: "
                     f"{bug_type}"
                 )
+
+    if include_saved:
+        from benchmark.saved_cases import load_saved_cases  # lazy: no psycopg2 needed without it
+
+        known_ids = {case["case_id"] for case in cases}
+        saved = [
+            case for case in load_saved_cases(ACCEPTED_BUG_TYPES)
+            if case["case_id"] not in known_ids
+        ]
+
+        if saved:
+            logger.info("Added %s saved case(s) from the database.", len(saved))
+
+        cases = cases + saved
 
     return cases
 
@@ -1006,6 +1025,13 @@ def main():
     )
 
     parser.add_argument(
+        "--no-saved",
+        action="store_true",
+        help="Ignore cases saved with 'Save to benchmark' (only generated_cases.json). "
+             "Always on with --update-baseline.",
+    )
+
+    parser.add_argument(
         "--load-db",
         action="store_true",
         help="Load this run into PostgreSQL (bronze.benchmark_runs / benchmark_results).",
@@ -1044,7 +1070,13 @@ def main():
             "Run: python benchmark/data_generator.py"
         )
 
-    cases = load_cases()
+    # The baseline must only contain the cases the CI can see (generated_cases.json).
+    include_saved = not (args.no_saved or args.update_baseline)
+
+    if args.update_baseline and not args.no_saved:
+        logger.info("--update-baseline: saved cases are ignored so the baseline matches CI.")
+
+    cases = load_cases(include_saved=include_saved)
 
     if args.quick:
         cases = select_quick_cases(cases)

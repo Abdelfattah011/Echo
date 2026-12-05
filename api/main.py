@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 from Engine.fixer.fixer import FixGenerator
 from Engine.parser.parser import normalize_sql_input, parse_sql_to_steps, split_statements
 from Engine.runner.runner import EchoEngineRunner
+from benchmark.saved_cases import SavedCasesUnavailable, save_to_benchmark
 
 log = logging.getLogger("echo.api")
 
@@ -45,7 +46,7 @@ CREATE TABLE customers (customer_id INTEGER, name VARCHAR);
 INSERT INTO customers VALUES (1, 'Ahmed'), (2, 'Mohamed');
 
 CREATE TABLE customer_addresses (customer_id INTEGER, city VARCHAR);
-INSERT INTO customer_addresses VALUES (1, 'Alexandria'), (2, 'Cairo');
+INSERT INTO customer_addresses VALUES (1, 'Alexandria'), (1, 'Cairo'), (1, 'Giza'), (2, 'Cairo'), (2, 'Luxor'), (2, 'Aswan');
 """
 
 
@@ -258,6 +259,29 @@ def fix(request: FixRequest):
                     handle.close()
                 except Exception:  # noqa: BLE001
                     pass
+
+
+class SaveBenchmarkRequest(BaseModel):
+    sql: str = Field(..., max_length=MAX_SQL_CHARS)
+
+
+@app.post("/save-benchmark", response_model=Dict[str, Any])
+def save_benchmark(request: SaveBenchmarkRequest):
+    """Save an investigated query as a permanent benchmark case (the 'Save to benchmark' button).
+
+    Always answers 200 with a status: saved | duplicate | rejected (plus a message for the UI).
+    503 only when the database or the benchmark data is not reachable.
+    """
+    sql, _notes = normalize_sql_input(request.sql)
+    if not sql.strip():
+        raise HTTPException(status_code=400, detail="SQL query cannot be empty.")
+    try:
+        return save_to_benchmark(sql)
+    except SavedCasesUnavailable as exc:
+        raise HTTPException(status_code=503, detail=f"Cannot save to the benchmark: {exc}")
+    except Exception as exc:  # noqa: BLE001
+        log.exception("Save to benchmark failed")
+        raise HTTPException(status_code=500, detail=f"Save to benchmark failed: {type(exc).__name__}")
 
 
 @app.get("/cases")

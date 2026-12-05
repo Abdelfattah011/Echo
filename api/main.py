@@ -29,6 +29,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# SQL analyzer: syntax / semantic / logical / safety / dialect checks + validated auto-repair (POST /analyze).
+# Added as a router so every existing endpoint stays exactly as it was.
+try:
+    from Engine.analyzer.api import router as analyzer_router
+
+    app.include_router(analyzer_router)
+except ImportError as exc:  # noqa: BLE001 - the analyzer is optional
+    log.warning("SQL analyzer endpoint not available: %s", exc)
+
 QUERY_TIMEOUT_SECONDS = float(os.getenv("ECHO_TIMEOUT_SECONDS", "15"))
 SANDBOX = os.getenv("ECHO_SANDBOX", "1") != "0"
 MAX_SQL_CHARS = 100_000
@@ -36,8 +45,8 @@ MAX_SQL_CHARS = 100_000
 # Demo data. It is loaded into a FRESH in-memory database for every request, so a user's
 # DROP / DELETE / UPDATE can never damage anything or leak into another request.
 SEED_SQL = """
-CREATE TABLE users (id INTEGER, name VARCHAR, status VARCHAR);
-INSERT INTO users VALUES (1, 'Ahmed', 'active'), (2, 'Mohamed', 'inactive'), (3, 'Ali', 'active');
+CREATE TABLE users (id INTEGER, name VARCHAR, email VARCHAR, status VARCHAR);
+INSERT INTO users VALUES (1, 'Ahmed', 'ahmed@example.com', 'active'), (2, 'Mohamed', 'mohamed@example.com', 'inactive'), (3, 'Ali', 'ali@example.com', 'active');
 
 CREATE TABLE orders (order_id INTEGER, customer_id INTEGER, status VARCHAR, amount DECIMAL);
 INSERT INTO orders VALUES (101, 1, 'completed', 250.0), (102, 2, 'pending', 150.0);

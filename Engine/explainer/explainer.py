@@ -499,7 +499,6 @@ _NEGATIVE_CLAIM = re.compile(
     re.IGNORECASE,
 )
 
-
 _FIX_APPLIED_CLAIM = re.compile(
     r"\b(?:fix|rewrite|rewrote|rewritten)\b.{0,40}\b(?:applied|was made|was done)\b|\bwe (?:applied|fixed)\b", re.I)
 _NEGATION = re.compile(r"\b(?:no|not|never|nothing|without|didn't|wasn't|hasn't|isn't)\b", re.I)

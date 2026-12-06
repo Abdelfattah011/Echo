@@ -959,7 +959,30 @@ class FixGenerator:
             },
         )
 
-    # 2. If JOIN is used, attempt CTE / QUALIFY deduplication
+    # 2. The joined table only appears in its own ON keys: joining its DISTINCT keys keeps
+    #    exactly the same matches and removes the row multiplication. Nothing arbitrary is
+    #    chosen, so this rewrite is safe to apply (and then verified).
+    if alias:
+      keys_sql = self._dedupe_key_only_join(sql, alias, db_connection)
+      if keys_sql:
+        return Fix(
+            applied=True,
+            strategy_used="distinct_join_keys",
+            target_table=target_table,
+            target_step=step_id,
+            bug_type="Possible JOIN Fan-out",
+            explanation=(
+                f"Joined '{alias}' on its distinct keys only (none of its other"
+                " columns are used), so each row is matched once."
+            ),
+            validation={
+                "fixed_sql": keys_sql,
+                "ast_sane": True,
+                "db_planned": True,
+            },
+        )
+
+    # 3. If its columns are used, only PROPOSE a deduplication
     cte_fix = self._fix_fan_out_cte(sql, step_id, evidence, parsed_steps or [])
     if cte_fix:
       return cte_fix
@@ -993,6 +1016,87 @@ class FixGenerator:
         )
 
     return None
+
+  def _dedupe_key_only_join(
+      self, sql: str, target_alias: str, db_connection: Any
+  ) -> Optional[str]:
+    """Replace a joined table with SELECT DISTINCT <its join keys>, only when provably safe.
+
+    Returns None (so the caller falls back to a proposal) unless this is one SELECT, the join
+    is INNER or LEFT on plain column equalities, and no other column of the table is used.
+    """
+    try:
+      statements = [s for s in sqlglot.parse(sql, read="duckdb") if s is not None]
+      if len(statements) != 1 or not isinstance(statements[0], exp.Select):
+        return None
+      ast = statements[0]
+      if len(list(ast.find_all(exp.Select))) != 1:
+        return None
+      joins = [
+          j for j in ast.args.get("joins") or []
+          if isinstance(j.this, exp.Table) and j.this.alias_or_name == target_alias
+      ]
+      if len(joins) != 1:
+        return None
+      join = joins[0]
+      on = join.args.get("on")
+      if (
+          on is None
+          or join.args.get("using")
+          or join.args.get("method")
+          or (join.side or "").upper() not in ("", "LEFT")
+          or (join.kind or "").upper() not in ("", "INNER", "OUTER")
+      ):
+        return None
+
+      keys: List[str] = []
+      key_nodes = set()
+      predicates = list(on.flatten()) if isinstance(on, exp.And) else [on]
+      for pred in predicates:
+        if not isinstance(pred, exp.EQ):
+          return None
+        sides = [pred.this, pred.expression]
+        if not all(isinstance(c, exp.Column) and c.table for c in sides):
+          return None
+        mine = [c for c in sides if c.table == target_alias]
+        if len(mine) != 1:
+          return None
+        key_nodes.add(id(mine[0]))
+        if mine[0].name not in keys:
+          keys.append(mine[0].name)
+
+      # SELECT * (or alias.*) would expose the table's other columns.
+      for star in ast.find_all(exp.Star):
+        if not isinstance(star.parent, exp.Count):
+          return None
+
+      table = join.this.copy()
+      table.set("alias", None)
+      described = db_connection.execute(
+          f"SELECT * FROM {table.sql(dialect='duckdb')} LIMIT 0"
+      ).description
+      other_columns = {d[0].lower() for d in described} - {k.lower() for k in keys}
+      for col in ast.find_all(exp.Column):
+        if id(col) in key_nodes:
+          continue
+        if col.table == target_alias and col.name.lower() not in {k.lower() for k in keys}:
+          return None
+        if not col.table and col.name.lower() in other_columns:
+          return None
+      # A key used outside the ON clause is fine: SELECT DISTINCT keeps it.
+
+      inner = join.this.copy()
+      inner.set("alias", None)
+      distinct = exp.select(
+          *[exp.column(k, quoted=not k.isidentifier()) for k in keys]
+      ).from_(inner).distinct()
+      join.set("this", distinct.subquery(target_alias))
+      fixed = ast.sql(dialect="duckdb", pretty=True)
+      db_connection.execute(f"EXPLAIN {fixed}")
+      return fixed
+    except Exception as exc:  # noqa: BLE001 - not provably safe: leave it as a proposal
+      log.warning(f"Distinct-key fan-out rewrite skipped: {exc}")
+      return None
 
   def _remove_unused_join(self, sql: str, target_alias: str) -> Optional[str]:
     try:

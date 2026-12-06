@@ -44,13 +44,14 @@ services:
     environment:
       # Inside Docker, services reach each other by service name, never by localhost.
       ECHO_API_URL: http://api:8000
+      PYTHONPATH: /app
+      ECHO_LLM_TIMEOUT: "300"
       DATABASE_URL: *database-url
       # The explainer runs inside the dashboard. If Ollama is down or the model is still downloading,
       # the dashboard simply shows the deterministic explanation (nothing breaks).
       ECHO_LLM_PROVIDER: ollama
       ECHO_LLM_BASE_URL: http://ollama:11434/v1
       ECHO_LLM_MODEL: *llm-model
-      ECHO_LLM_TIMEOUT: "90"
     ports:
       - "8501:8501"
     depends_on:

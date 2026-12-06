@@ -91,3 +91,26 @@ def test_benchmark_cases_are_well_formed():
     for case in CASES:
         assert case["bug"] == "clean" or case["bug"] in ACCEPTED_LABELS, case["id"]
         assert case["sql"].strip().endswith(";"), case["id"]
+
+
+def test_key_only_fan_out_is_applied_and_verified():
+    """The Save to benchmark button needs a verified fix for a plain fan-out."""
+    from fastapi.testclient import TestClient
+    from api.main import app
+
+    sql = ("SELECT SUM(o.amount) AS total FROM orders o "
+           "JOIN customer_addresses a ON o.customer_id = a.customer_id")
+    body = TestClient(app).post("/fix", json={"sql": sql}).json()
+    assert body["status"] == "verified"
+    assert body["verification"]["total_after"] == 400
+
+
+def test_fan_out_with_used_columns_is_only_proposed():
+    """Picking one address per customer is a business decision: never applied silently."""
+    from fastapi.testclient import TestClient
+    from api.main import app
+
+    sql = ("SELECT a.city, SUM(o.amount) AS total FROM orders o "
+           "JOIN customer_addresses a ON o.customer_id = a.customer_id GROUP BY a.city")
+    body = TestClient(app).post("/fix", json={"sql": sql}).json()
+    assert body["applied"] is False

@@ -62,6 +62,142 @@ Other approaches tell you *that* something is wrong. ECHO shows **where it start
 - **It protects itself.** If a code change makes ECHO worse at catching old bugs, the CI/CD blocks the change.
 - **It remembers.** Every solved bug is saved and becomes a test forever.
 
+
+# 🏛️ Echo Architecture Diagram
+
+
+```mermaid
+%%{init: {
+  "theme": "base",
+  "flowchart": {
+    "curve": "basis",
+    "nodeSpacing": 40,
+    "rankSpacing": 60,
+    "padding": 15
+  },
+  "themeVariables": {
+    "fontFamily": "Inter, system-ui, -apple-system, sans-serif",
+    "fontSize": "14px",
+    "lineColor": "#64748b"
+  }
+}}%%
+
+flowchart TB
+    %% ==================== STYLES ====================
+    classDef actor fill:#e0e7ff,stroke:#4f46e5,stroke-width:2px,color:#1e1b4b,font-weight:bold
+    classDef appNode fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+    classDef dbNode fill:#fecdd3,stroke:#be123c,stroke-width:2px,color:#881337
+    classDef fixNode fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+    classDef staticNode fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+    classDef engineNode fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#1e3a8a
+
+    %% ==================== ACTOR ====================
+    User((👤 Data Engineer)):::actor
+
+    %% ==================== 1. APP & STORAGE ====================
+    subgraph AppStorage ["📦 App & Storage"]
+        direction TB
+        Streamlit["🖥️ Streamlit Dashboard<br/><i>(app.py)</i>"]:::appNode
+        FastAPI["⚡ FastAPI Service<br/><i>(main.py)</i>"]:::appNode
+        RunLoader["📥 Run Loader<br/><i>(loader.py)</i>"]:::appNode
+        SavedCases["💾 Saved Benchmark Cases<br/><i>(saved_cases.py)</i>"]:::appNode
+        ScoreboardPage["📊 Scoreboard Page<br/><i>(1_Scoreboard.py)</i>"]:::appNode
+        Postgres[("🗄️ PostgreSQL Store")]:::dbNode
+        DbtModels["🏗️ dbt Scoreboard Models"]:::appNode
+    end
+
+    %% ==================== 2. FIX & EXPLAIN ====================
+    subgraph FixExplain ["🛠️ Fix & Explain"]
+        direction TB
+        LLMExplainer["🤖 LLM Explainer<br/><i>(explainer.py)</i>"]:::fixNode
+        FixerVerifier["🔧 Fixer & Verifier<br/><i>(fixer.py)</i>"]:::fixNode
+        SQLRepair["🩹 SQL Repair<br/><i>(repair.py)</i>"]:::fixNode
+    end
+
+    %% ==================== 3. STATIC ANALYZER ====================
+    subgraph StaticAnalyzer ["🔍 Static Analyzer"]
+        direction TB
+        APIAdapter["🔌 Analyzer API Adapter<br/><i>(api.py)</i>"]:::staticNode
+        StreamlitPanel["🖼️ Streamlit Analyzer Panel<br/><i>(streamlit_panel.py)</i>"]:::staticNode
+        UniversalAnalyzer["🧠 Universal Analyzer<br/><i>(analyzer.py)</i>"]:::staticNode
+        ValidationOracle["🔮 Validation Oracle<br/><i>(oracle.py)</i>"]:::staticNode
+        AnalyzerRules["📏 Analyzer Rules<br/><i>(rules.py)</i>"]:::staticNode
+        SyntaxCheck["✅ Syntax Check<br/><i>(syntax_check.py)</i>"]:::staticNode
+        SchemaModel["📐 Schema Model<br/><i>(schema.py)</i>"]:::staticNode
+        SQLLexer["🔤 SQL Lexer<br/><i>(lexer.py)</i>"]:::staticNode
+    end
+
+    %% ==================== 4. ENGINE EXECUTION ====================
+    subgraph EngineExecution ["⚙️ Engine Execution"]
+        direction TB
+        FanOutDetector["📡 Fan-out Detector"]:::engineNode
+        OtherDetectors["🐞 Other Bug Detectors"]:::engineNode
+        DuckDBRunner["🦆 DuckDB Step Runner<br/><i>(runner.py)</i>"]:::engineNode
+        BaseDetector["🧱 Base Detector<br/><i>(base_detector.py)</i>"]:::engineNode
+        IdempotentHelper["♻️ Idempotent SQL Helper<br/><i>(idempotent_sql.py)</i>"]:::engineNode
+        SQLParser["🧩 SQL Parser<br/><i>(parser.py)</i>"]:::engineNode
+    end
+
+    %% ==================== CONNECTIONS & ANIMATIONS ====================
+    %% User Interactions
+    User e1@-.->|"submits SQL"| Streamlit
+    LLMExplainer e2@-.->|"explains evidence to"| User
+
+    %% App & Storage Internal
+    Streamlit e3@-.->|"calls endpoints"| FastAPI
+    FastAPI e4@-.->|"saves case via"| SavedCases
+    SavedCases e5@-.->|"scores through"| DbtModels
+    ScoreboardPage e6@-.->|"reads scoreboard from"| DbtModels
+    RunLoader e7@-.->|"loads runs into"| Postgres
+    Postgres e8@-.->|"feeds bronze layers"| DbtModels
+
+    %% Cross-Module from App & Storage
+    Streamlit e9@-.->|"renders panel"| StreamlitPanel
+    FastAPI e10@-.->|"explains via"| LLMExplainer
+    FastAPI e11@-.->|"invokes fixer"| FixerVerifier
+    FastAPI e12@-.->|"delegates to"| APIAdapter
+    FastAPI e13@-.->|"invokes runner"| DuckDBRunner
+    FastAPI e14@-.->|"invokes parser"| SQLParser
+
+    %% Fix & Explain Internal & Cross-Module
+    FixerVerifier e15@-.->|"uses repair"| SQLRepair
+    FixerVerifier e16@-.->|"verifies via"| DuckDBRunner
+    FixerVerifier e17@-.->|"reparses with"| SQLParser
+
+    %% Static Analyzer Internal & Cross-Module
+    APIAdapter e18@-.->|"delegates to"| UniversalAnalyzer
+    UniversalAnalyzer e19@-.->|"uses oracle"| ValidationOracle
+    UniversalAnalyzer e20@-.->|"uses rules"| AnalyzerRules
+    UniversalAnalyzer e21@-.->|"uses syntax check"| SyntaxCheck
+    UniversalAnalyzer e22@-.->|"uses schema"| SchemaModel
+    UniversalAnalyzer e23@-.->|"uses parser"| SQLParser
+
+    ValidationOracle e24@-.->|"validates with"| SchemaModel
+    AnalyzerRules e25@-.->|"checks against"| SchemaModel
+    AnalyzerRules e26@-.->|"tokenizes with"| SQLLexer
+    SyntaxCheck e27@-.->|"uses lexer"| SQLLexer
+    SchemaModel e28@-.->|"splits using"| SQLLexer
+
+    %% Engine Execution Internal
+    FanOutDetector e29@-.->|"extends"| BaseDetector
+    OtherDetectors e30@-.->|"extends"| BaseDetector
+    DuckDBRunner e31@-.->|"uses base detector"| BaseDetector
+    DuckDBRunner e32@-.->|"normalizes with"| IdempotentHelper
+    DuckDBRunner e33@-.->|"executes steps from"| SQLParser
+
+    %% ==================== ENABLE DYNAMIC DASH ANIMATION ====================
+    class e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13,e14,e15,e16,e17,e18,e19,e20,e21,e22,e23,e24,e25,e26,e27,e28,e29,e30,e31,e32,e33 animate
+
+    %% ==================== SUBGRAPH STYLING ====================
+    style AppStorage fill:#fff1f2,stroke:#fda4af,stroke-width:2px,color:#881337
+    style FixExplain fill:#f0fdf4,stroke:#86efac,stroke-width:2px,color:#14532d
+    style StaticAnalyzer fill:#fffbeb,stroke:#fcd34d,stroke-width:2px,color:#78350f
+    style EngineExecution fill:#eff6ff,stroke:#93c5fd,stroke-width:2px,color:#1e3a8a
+```
+
+---
+
+
 ### How ECHO compares
 
 | Approach | Finds the bad step | Explains with evidence | Tests the fix | Remembers cases | Scored benchmark |

@@ -71,14 +71,14 @@ Other approaches tell you *that* something is wrong. ECHO shows **where it start
   "theme": "base",
   "flowchart": {
     "curve": "basis",
-    "nodeSpacing": 40,
-    "rankSpacing": 60,
+    "nodeSpacing": 45,
+    "rankSpacing": 65,
     "padding": 15
   },
   "themeVariables": {
     "fontFamily": "Inter, system-ui, -apple-system, sans-serif",
     "fontSize": "14px",
-    "lineColor": "#64748b"
+    "lineColor": "#475569"
   }
 }}%%
 
@@ -138,7 +138,7 @@ flowchart TB
         SQLParser["🧩 SQL Parser<br/><i>(parser.py)</i>"]:::engineNode
     end
 
-    %% ==================== CONNECTIONS & ANIMATIONS ====================
+    %% ==================== CONNECTIONS WITH IDs ====================
     %% User Interactions
     User e1@-.->|"submits SQL"| Streamlit
     LLMExplainer e2@-.->|"explains evidence to"| User
@@ -185,8 +185,40 @@ flowchart TB
     DuckDBRunner e32@-.->|"normalizes with"| IdempotentHelper
     DuckDBRunner e33@-.->|"executes steps from"| SQLParser
 
-    %% ==================== ENABLE DYNAMIC DASH ANIMATION ====================
-    class e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13,e14,e15,e16,e17,e18,e19,e20,e21,e22,e23,e24,e25,e26,e27,e28,e29,e30,e31,e32,e33 animate
+    %% ==================== DYNAMIC MOVING DASHES (MERMAID v11.6+) ====================
+    e1@{ animation: fast }
+    e2@{ animation: fast }
+    e3@{ animation: fast }
+    e4@{ animation: fast }
+    e5@{ animation: fast }
+    e6@{ animation: fast }
+    e7@{ animation: fast }
+    e8@{ animation: fast }
+    e9@{ animation: fast }
+    e10@{ animation: fast }
+    e11@{ animation: fast }
+    e12@{ animation: fast }
+    e13@{ animation: fast }
+    e14@{ animation: fast }
+    e15@{ animation: fast }
+    e16@{ animation: fast }
+    e17@{ animation: fast }
+    e18@{ animation: fast }
+    e19@{ animation: fast }
+    e20@{ animation: fast }
+    e21@{ animation: fast }
+    e22@{ animation: fast }
+    e23@{ animation: fast }
+    e24@{ animation: fast }
+    e25@{ animation: fast }
+    e26@{ animation: fast }
+    e27@{ animation: fast }
+    e28@{ animation: fast }
+    e29@{ animation: fast }
+    e30@{ animation: fast }
+    e31@{ animation: fast }
+    e32@{ animation: fast }
+    e33@{ animation: fast }
 
     %% ==================== SUBGRAPH STYLING ====================
     style AppStorage fill:#fff1f2,stroke:#fda4af,stroke-width:2px,color:#881337
@@ -194,7 +226,6 @@ flowchart TB
     style StaticAnalyzer fill:#fffbeb,stroke:#fcd34d,stroke-width:2px,color:#78350f
     style EngineExecution fill:#eff6ff,stroke:#93c5fd,stroke-width:2px,color:#1e3a8a
 ```
-
 ---
 
 
@@ -209,6 +240,7 @@ flowchart TB
 | **ECHO (our goal)** | Yes | Yes | Yes | Yes | Yes |
 
 > This table is based on a short look at each tool's public description. "Not found" means we did not see it in the description, not that it is impossible. The ECHO row shows our goals. **Verify before presenting.**
+
 
 ---
 

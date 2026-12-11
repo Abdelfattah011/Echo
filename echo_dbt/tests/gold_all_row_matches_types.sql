@@ -21,7 +21,7 @@ overall as (
 select o.benchmark_run_id
 from overall o
 join per_type t on t.benchmark_run_id = o.benchmark_run_id
-where o.broken_cases   <> t.broken_cases
+where o.broken_cases   <> t.broken_cases 
    or o.detected       <> t.detected
    or o.right_step     <> t.right_step
    or o.fixes_proposed <> t.fixes_proposed
